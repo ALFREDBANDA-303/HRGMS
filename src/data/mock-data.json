@@ -1,0 +1,1182 @@
+{
+  "locations": [
+    {
+      "id": "loc-1",
+      "country": "Malawi",
+      "region": "Southern",
+      "district": "Blantyre",
+      "town": "Blantyre",
+      "area": "Namiwawa"
+    },
+    {
+      "id": "loc-2",
+      "country": "Malawi",
+      "region": "Southern",
+      "district": "Blantyre",
+      "town": "Blantyre",
+      "area": "Nyambadwe"
+    },
+    {
+      "id": "loc-3",
+      "country": "Malawi",
+      "region": "Central",
+      "district": "Lilongwe",
+      "town": "Lilongwe",
+      "area": "Area 43"
+    },
+    {
+      "id": "loc-4",
+      "country": "Malawi",
+      "region": "Central",
+      "district": "Lilongwe",
+      "town": "Lilongwe",
+      "area": "Area 10"
+    },
+    {
+      "id": "loc-5",
+      "country": "Malawi",
+      "region": "Southern",
+      "district": "Zomba",
+      "town": "Zomba",
+      "area": "Old Naisi"
+    },
+    {
+      "id": "loc-6",
+      "country": "Malawi",
+      "region": "Northern",
+      "district": "Mzimba",
+      "town": "Mzuzu",
+      "area": "Katoto"
+    },
+    {
+      "id": "loc-7",
+      "country": "Malawi",
+      "region": "Southern",
+      "district": "Mangochi",
+      "town": "Mangochi",
+      "area": "Mangochi Boma"
+    }
+  ],
+  "owners": [
+    {
+      "id": "own-1",
+      "name": "James Phiri",
+      "email": "james.phiri@example.mw",
+      "phone": "+265 991 234 567",
+      "type": "registered",
+      "verificationStatus": "verified",
+      "nationalId": "MW-NID-001234",
+      "address": "Plot 12, Namiwawa, Blantyre",
+      "locationId": "loc-1",
+      "propertyIds": [
+        "prop-1",
+        "prop-2"
+      ],
+      "totalIncomeMwK": 2850000,
+      "joinedAt": "2024-01-15",
+      "avatar": ""
+    },
+    {
+      "id": "own-2",
+      "name": "Grace Banda",
+      "email": "grace.banda@example.mw",
+      "phone": "+265 995 111 222",
+      "type": "registered",
+      "verificationStatus": "verified",
+      "nationalId": "MW-NID-002345",
+      "address": "Area 43, Lilongwe",
+      "locationId": "loc-3",
+      "propertyIds": [
+        "prop-3",
+        "prop-4"
+      ],
+      "totalIncomeMwK": 4200000,
+      "joinedAt": "2024-02-10",
+      "avatar": ""
+    },
+    {
+      "id": "own-3",
+      "name": "Thokozani Mvula",
+      "email": "thokozani.mvula@example.mw",
+      "phone": "+265 881 555 333",
+      "type": "registered",
+      "verificationStatus": "pending",
+      "nationalId": "MW-NID-003456",
+      "address": "Nyambadwe, Blantyre",
+      "locationId": "loc-2",
+      "propertyIds": [
+        "prop-5"
+      ],
+      "totalIncomeMwK": 850000,
+      "joinedAt": "2024-06-05",
+      "avatar": ""
+    },
+    {
+      "id": "own-4",
+      "name": "Mary Kamanga",
+      "email": "mary.kamanga@example.mw",
+      "phone": "+265 992 777 888",
+      "type": "unregistered",
+      "verificationStatus": "unverified",
+      "address": "Old Naisi, Zomba",
+      "locationId": "loc-5",
+      "propertyIds": [
+        "prop-6"
+      ],
+      "totalIncomeMwK": 450000,
+      "joinedAt": "2024-08-20",
+      "avatar": ""
+    },
+    {
+      "id": "own-5",
+      "name": "Peter Mwale",
+      "email": "peter.mwale@example.mw",
+      "phone": "+265 884 321 654",
+      "type": "registered",
+      "verificationStatus": "verified",
+      "nationalId": "MW-NID-005678",
+      "address": "Katoto, Mzuzu",
+      "locationId": "loc-6",
+      "propertyIds": [
+        "prop-7"
+      ],
+      "totalIncomeMwK": 1200000,
+      "joinedAt": "2024-03-12",
+      "avatar": ""
+    },
+    {
+      "id": "own-6",
+      "name": "Agnes Chirwa",
+      "email": "agnes.chirwa@example.mw",
+      "phone": "+265 998 444 999",
+      "type": "registered",
+      "verificationStatus": "verified",
+      "nationalId": "MW-NID-006789",
+      "address": "Area 10, Lilongwe",
+      "locationId": "loc-4",
+      "propertyIds": [
+        "prop-8"
+      ],
+      "totalIncomeMwK": 3600000,
+      "joinedAt": "2023-11-01",
+      "avatar": ""
+    },
+    {
+      "id": "own-7",
+      "name": "Hastings Nyirenda",
+      "email": "hastings.nyirenda@example.mw",
+      "phone": "+265 887 222 111",
+      "type": "unregistered",
+      "verificationStatus": "pending",
+      "address": "Mangochi Boma, Mangochi",
+      "locationId": "loc-7",
+      "propertyIds": [
+        "prop-9"
+      ],
+      "totalIncomeMwK": 600000,
+      "joinedAt": "2025-01-09",
+      "avatar": ""
+    },
+    {
+      "id": "own-8",
+      "name": "Linda Tembo",
+      "email": "linda.tembo@example.mw",
+      "phone": "+265 993 666 555",
+      "type": "registered",
+      "verificationStatus": "verified",
+      "nationalId": "MW-NID-008901",
+      "address": "Namiwawa, Blantyre",
+      "locationId": "loc-1",
+      "propertyIds": [
+        "prop-10"
+      ],
+      "totalIncomeMwK": 1500000,
+      "joinedAt": "2024-04-18",
+      "avatar": ""
+    }
+  ],
+  "properties": [
+    {
+      "id": "prop-1",
+      "name": "Namiwawa Heights Apartments",
+      "description": "Modern 3-bedroom apartments in a secure compound in Namiwawa, Blantyre. Close to schools, shopping centres, and main road access.",
+      "type": "Apartment",
+      "category": "Residential",
+      "status": "occupied",
+      "locationId": "loc-1",
+      "address": "Plot 12, Namiwawa Road, Blantyre",
+      "priceMwK": 850000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "areaSqm": 145,
+      "amenities": [
+        "Parking",
+        "Security",
+        "Water Tank",
+        "Garden",
+        "Borehole"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80"
+      ],
+      "ownerId": "own-1",
+      "managerId": "usr-4",
+      "featured": true,
+      "createdAt": "2024-01-20",
+      "updatedAt": "2025-11-10"
+    },
+    {
+      "id": "prop-2",
+      "name": "Namiwawa Executive House",
+      "description": "Spacious 4-bedroom executive house with servant quarters, ideal for families or corporate tenants.",
+      "type": "House",
+      "category": "Residential",
+      "status": "available",
+      "locationId": "loc-1",
+      "address": "Plot 18, Off Namiwawa Road, Blantyre",
+      "priceMwK": 1500000,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "areaSqm": 280,
+      "amenities": [
+        "Parking",
+        "Security",
+        "Garden",
+        "Servant Quarters",
+        "Electric Fence"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80",
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80"
+      ],
+      "ownerId": "own-1",
+      "managerId": "usr-4",
+      "featured": true,
+      "createdAt": "2024-03-05",
+      "updatedAt": "2026-01-12"
+    },
+    {
+      "id": "prop-3",
+      "name": "Area 43 Family Residence",
+      "description": "Well-maintained family home in the sought-after Area 43 neighbourhood of Lilongwe. Quiet street with reliable water supply.",
+      "type": "House",
+      "category": "Residential",
+      "status": "occupied",
+      "locationId": "loc-3",
+      "address": "Plot 45, Area 43, Lilongwe",
+      "priceMwK": 1200000,
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "areaSqm": 240,
+      "amenities": [
+        "Parking",
+        "Garden",
+        "Water Tank",
+        "Borehole",
+        "Air Conditioning"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1200&q=80",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80"
+      ],
+      "ownerId": "own-2",
+      "managerId": "usr-2",
+      "featured": true,
+      "createdAt": "2024-02-15",
+      "updatedAt": "2025-09-01"
+    },
+    {
+      "id": "prop-4",
+      "name": "Area 43 Commercial Offices",
+      "description": "Prime ground-floor office space suitable for NGOs, consultancies, or small businesses in Area 43.",
+      "type": "Commercial",
+      "category": "Commercial",
+      "status": "available",
+      "locationId": "loc-3",
+      "address": "Area 43 Business Park, Lilongwe",
+      "priceMwK": 2200000,
+      "bedrooms": 0,
+      "bathrooms": 2,
+      "areaSqm": 320,
+      "amenities": [
+        "Parking",
+        "Security",
+        "Backup Generator",
+        "Fibre Ready",
+        "Reception Area"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80",
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&q=80"
+      ],
+      "ownerId": "own-2",
+      "managerId": "usr-2",
+      "featured": false,
+      "createdAt": "2024-05-10",
+      "updatedAt": "2026-02-01"
+    },
+    {
+      "id": "prop-5",
+      "name": "Nyambadwe Garden Flats",
+      "description": "Affordable 2-bedroom flats in Nyambadwe with easy access to Blantyre CBD.",
+      "type": "Apartment",
+      "category": "Residential",
+      "status": "occupied",
+      "locationId": "loc-2",
+      "address": "Nyambadwe Hill, Blantyre",
+      "priceMwK": 450000,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "areaSqm": 85,
+      "amenities": [
+        "Parking",
+        "Water Tank",
+        "Security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80",
+        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&q=80"
+      ],
+      "ownerId": "own-3",
+      "managerId": "usr-4",
+      "featured": false,
+      "createdAt": "2024-06-10",
+      "updatedAt": "2025-10-20"
+    },
+    {
+      "id": "prop-6",
+      "name": "Old Naisi Student Lodge",
+      "description": "Budget-friendly rooms and flats near Chancellor College, ideal for students and young professionals.",
+      "type": "Lodge",
+      "category": "Hospitality",
+      "status": "maintenance",
+      "locationId": "loc-5",
+      "address": "Old Naisi Road, Zomba",
+      "priceMwK": 250000,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "areaSqm": 45,
+      "amenities": [
+        "Shared Kitchen",
+        "Water Tank",
+        "Security",
+        "Wi-Fi"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200&q=80",
+        "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80"
+      ],
+      "ownerId": "own-4",
+      "managerId": "usr-3",
+      "featured": false,
+      "createdAt": "2024-08-25",
+      "updatedAt": "2026-03-02"
+    },
+    {
+      "id": "prop-7",
+      "name": "Katoto View Apartments",
+      "description": "Modern apartments in Mzuzu's Katoto area with scenic views and reliable utilities.",
+      "type": "Apartment",
+      "category": "Residential",
+      "status": "available",
+      "locationId": "loc-6",
+      "address": "Katoto, Mzuzu",
+      "priceMwK": 550000,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "areaSqm": 110,
+      "amenities": [
+        "Parking",
+        "Water Tank",
+        "Balcony",
+        "Security"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1494526585095-c41746248156?w=1200&q=80",
+        "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80"
+      ],
+      "ownerId": "own-5",
+      "managerId": "usr-3",
+      "featured": false,
+      "createdAt": "2024-03-20",
+      "updatedAt": "2026-01-05"
+    },
+    {
+      "id": "prop-8",
+      "name": "Area 10 Executive Townhouse",
+      "description": "Premium 3-bedroom townhouse in Area 10, Lilongwe. Gated community with 24/7 security.",
+      "type": "Townhouse",
+      "category": "Residential",
+      "status": "occupied",
+      "locationId": "loc-4",
+      "address": "Area 10, Lilongwe",
+      "priceMwK": 1800000,
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "areaSqm": 210,
+      "amenities": [
+        "Parking",
+        "24/7 Security",
+        "Swimming Pool",
+        "Garden",
+        "Backup Generator"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80",
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80"
+      ],
+      "ownerId": "own-6",
+      "managerId": "usr-2",
+      "featured": true,
+      "createdAt": "2023-11-10",
+      "updatedAt": "2025-12-15"
+    },
+    {
+      "id": "prop-9",
+      "name": "Mangochi Lakeside Cottage",
+      "description": "Charming cottage near Mangochi Boma, suitable for holiday lets or long-term rental.",
+      "type": "House",
+      "category": "Hospitality",
+      "status": "pending_approval",
+      "locationId": "loc-7",
+      "address": "Mangochi Boma, Mangochi",
+      "priceMwK": 600000,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "areaSqm": 120,
+      "amenities": [
+        "Garden",
+        "Water Tank",
+        "Parking",
+        "Lake Access"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80",
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80"
+      ],
+      "ownerId": "own-7",
+      "managerId": "usr-3",
+      "featured": false,
+      "createdAt": "2025-01-15",
+      "updatedAt": "2026-03-10"
+    },
+    {
+      "id": "prop-10",
+      "name": "Namiwawa Studio Suites",
+      "description": "Compact, fully serviced studio suites perfect for young professionals working in Blantyre.",
+      "type": "Studio",
+      "category": "Residential",
+      "status": "available",
+      "locationId": "loc-1",
+      "address": "Namiwawa Close, Blantyre",
+      "priceMwK": 380000,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "areaSqm": 48,
+      "amenities": [
+        "Wi-Fi",
+        "Parking",
+        "Security",
+        "Furnished"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=1200&q=80",
+        "https://images.unsplash.com/photo-1502672023488-70e25813eb80?w=1200&q=80"
+      ],
+      "ownerId": "own-8",
+      "managerId": "usr-4",
+      "featured": false,
+      "createdAt": "2024-04-25",
+      "updatedAt": "2026-02-20"
+    }
+  ],
+  "tenants": [
+    {
+      "id": "ten-1",
+      "name": "Chimwemwe Phiri",
+      "email": "chimwemwe.phiri@example.mw",
+      "phone": "+265 991 000 111",
+      "nationalId": "MW-NID-101010",
+      "occupation": "Accountant",
+      "employer": "National Bank of Malawi",
+      "emergencyContact": "+265 991 000 222",
+      "currentPropertyId": "prop-1",
+      "applicationIds": [
+        "app-1"
+      ],
+      "agreementIds": [
+        "agr-1"
+      ],
+      "paymentIds": [
+        "pay-1",
+        "pay-2"
+      ],
+      "status": "active",
+      "joinedAt": "2024-06-01"
+    },
+    {
+      "id": "ten-2",
+      "name": "Tiwonge Banda",
+      "email": "tiwonge.banda@example.mw",
+      "phone": "+265 995 222 333",
+      "nationalId": "MW-NID-202020",
+      "occupation": "NGO Program Officer",
+      "employer": "CARE Malawi",
+      "emergencyContact": "+265 995 222 444",
+      "currentPropertyId": "prop-3",
+      "applicationIds": [
+        "app-2"
+      ],
+      "agreementIds": [
+        "agr-2"
+      ],
+      "paymentIds": [
+        "pay-3"
+      ],
+      "status": "active",
+      "joinedAt": "2024-07-15"
+    },
+    {
+      "id": "ten-3",
+      "name": "Blessings Mkandawire",
+      "email": "blessings.mkandawire@example.mw",
+      "phone": "+265 882 333 444",
+      "nationalId": "MW-NID-303030",
+      "occupation": "Lecturer",
+      "employer": "MUBAS",
+      "emergencyContact": "+265 882 333 555",
+      "currentPropertyId": "prop-5",
+      "applicationIds": [
+        "app-3"
+      ],
+      "agreementIds": [
+        "agr-3"
+      ],
+      "paymentIds": [
+        "pay-4"
+      ],
+      "status": "active",
+      "joinedAt": "2024-09-01"
+    },
+    {
+      "id": "ten-4",
+      "name": "Mphatso Gondwe",
+      "email": "mphatso.gondwe@example.mw",
+      "phone": "+265 998 444 555",
+      "nationalId": "MW-NID-404040",
+      "occupation": "Business Owner",
+      "employer": "Self-employed",
+      "emergencyContact": "+265 998 444 666",
+      "currentPropertyId": "prop-8",
+      "applicationIds": [
+        "app-4"
+      ],
+      "agreementIds": [
+        "agr-4"
+      ],
+      "paymentIds": [
+        "pay-5",
+        "pay-6"
+      ],
+      "status": "active",
+      "joinedAt": "2023-12-01"
+    },
+    {
+      "id": "ten-5",
+      "name": "Tadala Nkhoma",
+      "email": "tadala.nkhoma@example.mw",
+      "phone": "+265 884 555 666",
+      "nationalId": "MW-NID-505050",
+      "occupation": "Software Developer",
+      "employer": "TNM",
+      "emergencyContact": "+265 884 555 777",
+      "currentPropertyId": null,
+      "applicationIds": [
+        "app-5"
+      ],
+      "agreementIds": [],
+      "paymentIds": [],
+      "status": "prospective",
+      "joinedAt": "2026-02-10"
+    },
+    {
+      "id": "ten-6",
+      "name": "Yamikani Soko",
+      "email": "yamikani.soko@example.mw",
+      "phone": "+265 993 666 777",
+      "nationalId": "MW-NID-606060",
+      "occupation": "Nurse",
+      "employer": "Queen Elizabeth Central Hospital",
+      "emergencyContact": "+265 993 666 888",
+      "currentPropertyId": null,
+      "applicationIds": [],
+      "agreementIds": [],
+      "paymentIds": [],
+      "status": "former",
+      "joinedAt": "2023-05-10"
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-1",
+      "propertyId": "prop-1",
+      "tenantId": "ten-1",
+      "status": "approved",
+      "submittedAt": "2024-05-15",
+      "updatedAt": "2024-05-20",
+      "moveInDate": "2024-06-01",
+      "monthlyIncomeMwK": 1800000,
+      "notes": "Stable employment, references provided.",
+      "reviewedBy": "usr-4"
+    },
+    {
+      "id": "app-2",
+      "propertyId": "prop-3",
+      "tenantId": "ten-2",
+      "status": "approved",
+      "submittedAt": "2024-07-01",
+      "updatedAt": "2024-07-05",
+      "moveInDate": "2024-07-15",
+      "monthlyIncomeMwK": 2200000,
+      "notes": "NGO staff, 2-year contract.",
+      "reviewedBy": "usr-2"
+    },
+    {
+      "id": "app-3",
+      "propertyId": "prop-5",
+      "tenantId": "ten-3",
+      "status": "approved",
+      "submittedAt": "2024-08-20",
+      "updatedAt": "2024-08-25",
+      "moveInDate": "2024-09-01",
+      "monthlyIncomeMwK": 1200000,
+      "notes": "University lecturer, permanent position.",
+      "reviewedBy": "usr-4"
+    },
+    {
+      "id": "app-4",
+      "propertyId": "prop-8",
+      "tenantId": "ten-4",
+      "status": "approved",
+      "submittedAt": "2023-11-20",
+      "updatedAt": "2023-11-25",
+      "moveInDate": "2023-12-01",
+      "monthlyIncomeMwK": 3500000,
+      "notes": "Business owner with strong references.",
+      "reviewedBy": "usr-2"
+    },
+    {
+      "id": "app-5",
+      "propertyId": "prop-2",
+      "tenantId": "ten-5",
+      "status": "pending",
+      "submittedAt": "2026-03-10",
+      "updatedAt": "2026-03-10",
+      "moveInDate": "2026-04-01",
+      "monthlyIncomeMwK": 2000000,
+      "notes": "Looking for family home close to Blantyre CBD.",
+      "reviewedBy": null
+    }
+  ],
+  "agreements": [
+    {
+      "id": "agr-1",
+      "propertyId": "prop-1",
+      "tenantId": "ten-1",
+      "ownerId": "own-1",
+      "status": "active",
+      "startDate": "2024-06-01",
+      "endDate": "2026-05-31",
+      "monthlyRentMwK": 850000,
+      "depositMwK": 850000,
+      "paymentDueDay": 5,
+      "terms": [
+        "Rent due on the 5th of each month",
+        "Two months notice required",
+        "No subletting without written consent"
+      ],
+      "signedAt": "2024-05-28"
+    },
+    {
+      "id": "agr-2",
+      "propertyId": "prop-3",
+      "tenantId": "ten-2",
+      "ownerId": "own-2",
+      "status": "active",
+      "startDate": "2024-07-15",
+      "endDate": "2026-07-14",
+      "monthlyRentMwK": 1200000,
+      "depositMwK": 1200000,
+      "paymentDueDay": 1,
+      "terms": [
+        "Rent due on the 1st of each month",
+        "Utilities paid by tenant",
+        "Garden maintenance by tenant"
+      ],
+      "signedAt": "2024-07-10"
+    },
+    {
+      "id": "agr-3",
+      "propertyId": "prop-5",
+      "tenantId": "ten-3",
+      "ownerId": "own-3",
+      "status": "active",
+      "startDate": "2024-09-01",
+      "endDate": "2025-08-31",
+      "monthlyRentMwK": 450000,
+      "depositMwK": 450000,
+      "paymentDueDay": 5,
+      "terms": [
+        "Rent due on the 5th",
+        "No pets",
+        "Keep premises clean"
+      ],
+      "signedAt": "2024-08-28"
+    },
+    {
+      "id": "agr-4",
+      "propertyId": "prop-8",
+      "tenantId": "ten-4",
+      "ownerId": "own-6",
+      "status": "active",
+      "startDate": "2023-12-01",
+      "endDate": "2026-11-30",
+      "monthlyRentMwK": 1800000,
+      "depositMwK": 1800000,
+      "paymentDueDay": 1,
+      "terms": [
+        "Rent due on the 1st",
+        "Corporate lease",
+        "Quarterly inspection"
+      ],
+      "signedAt": "2023-11-28"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-1",
+      "agreementId": "agr-1",
+      "tenantId": "ten-1",
+      "propertyId": "prop-1",
+      "amountMwK": 850000,
+      "method": "Bank Transfer",
+      "status": "paid",
+      "type": "Rent",
+      "dueDate": "2026-03-05",
+      "paidAt": "2026-03-03",
+      "reference": "TXN-2026-0301",
+      "notes": "March rent"
+    },
+    {
+      "id": "pay-2",
+      "agreementId": "agr-1",
+      "tenantId": "ten-1",
+      "propertyId": "prop-1",
+      "amountMwK": 850000,
+      "method": "Bank Transfer",
+      "status": "pending",
+      "type": "Rent",
+      "dueDate": "2026-04-05",
+      "paidAt": null,
+      "reference": "TXN-2026-0401",
+      "notes": "April rent (not yet confirmed)"
+    },
+    {
+      "id": "pay-3",
+      "agreementId": "agr-2",
+      "tenantId": "ten-2",
+      "propertyId": "prop-3",
+      "amountMwK": 1200000,
+      "method": "Mobile Money",
+      "status": "paid",
+      "type": "Rent",
+      "dueDate": "2026-03-01",
+      "paidAt": "2026-03-01",
+      "reference": "TXN-2026-0302",
+      "notes": "March rent"
+    },
+    {
+      "id": "pay-4",
+      "agreementId": "agr-3",
+      "tenantId": "ten-3",
+      "propertyId": "prop-5",
+      "amountMwK": 450000,
+      "method": "Cash",
+      "status": "overdue",
+      "type": "Rent",
+      "dueDate": "2026-03-05",
+      "paidAt": null,
+      "reference": "TXN-2026-0303",
+      "notes": "March rent overdue"
+    },
+    {
+      "id": "pay-5",
+      "agreementId": "agr-4",
+      "tenantId": "ten-4",
+      "propertyId": "prop-8",
+      "amountMwK": 1800000,
+      "method": "Bank Transfer",
+      "status": "paid",
+      "type": "Rent",
+      "dueDate": "2026-03-01",
+      "paidAt": "2026-02-28",
+      "reference": "TXN-2026-0304",
+      "notes": "March rent"
+    },
+    {
+      "id": "pay-6",
+      "agreementId": "agr-4",
+      "tenantId": "ten-4",
+      "propertyId": "prop-8",
+      "amountMwK": 1800000,
+      "method": "Bank Transfer",
+      "status": "paid",
+      "type": "Deposit",
+      "dueDate": "2023-11-28",
+      "paidAt": "2023-11-28",
+      "reference": "TXN-2023-1101",
+      "notes": "Security deposit"
+    }
+  ],
+  "maintenanceRequests": [
+    {
+      "id": "mnt-1",
+      "propertyId": "prop-6",
+      "tenantId": "ten-6",
+      "title": "Leaking roof in Room 3",
+      "description": "Roof leaks during heavy rains causing water damage to ceiling.",
+      "category": "Structural",
+      "priority": "high",
+      "status": "in_progress",
+      "reportedAt": "2026-02-28",
+      "updatedAt": "2026-03-05",
+      "assignedTo": "Bright Repairs Ltd",
+      "resolutionNotes": "Contractor engaged, materials procured."
+    },
+    {
+      "id": "mnt-2",
+      "propertyId": "prop-1",
+      "tenantId": "ten-1",
+      "title": "Faulty geyser",
+      "description": "Water heater not producing hot water.",
+      "category": "Plumbing",
+      "priority": "medium",
+      "status": "open",
+      "reportedAt": "2026-03-12",
+      "updatedAt": "2026-03-12",
+      "assignedTo": null,
+      "resolutionNotes": ""
+    },
+    {
+      "id": "mnt-3",
+      "propertyId": "prop-3",
+      "tenantId": "ten-2",
+      "title": "Broken gate motor",
+      "description": "Electric gate motor stopped responding to remote.",
+      "category": "Electrical",
+      "priority": "high",
+      "status": "resolved",
+      "reportedAt": "2026-02-10",
+      "updatedAt": "2026-02-18",
+      "assignedTo": "ElectroFix MW",
+      "resolutionNotes": "Motor replaced and tested."
+    },
+    {
+      "id": "mnt-4",
+      "propertyId": "prop-5",
+      "tenantId": "ten-3",
+      "title": "Kitchen sink blockage",
+      "description": "Kitchen sink drains slowly and backs up.",
+      "category": "Plumbing",
+      "priority": "low",
+      "status": "closed",
+      "reportedAt": "2026-01-15",
+      "updatedAt": "2026-01-20",
+      "assignedTo": "Local Plumber",
+      "resolutionNotes": "Blockage cleared."
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-1",
+      "title": "New rental application",
+      "message": "Tadala Nkhoma applied for Namiwawa Executive House.",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-03-10T09:30:00Z",
+      "link": "/dashboard/applications/app-5"
+    },
+    {
+      "id": "ntf-2",
+      "title": "Rent overdue",
+      "message": "Blessings Mkandawire (Nyambadwe Garden Flats) has an overdue payment.",
+      "type": "warning",
+      "read": false,
+      "createdAt": "2026-03-06T08:00:00Z",
+      "link": "/dashboard/payments"
+    },
+    {
+      "id": "ntf-3",
+      "title": "Maintenance resolved",
+      "message": "Broken gate motor at Area 43 Family Residence has been resolved.",
+      "type": "success",
+      "read": true,
+      "createdAt": "2026-02-18T14:00:00Z",
+      "link": "/dashboard/maintenance/mnt-3"
+    },
+    {
+      "id": "ntf-4",
+      "title": "Property pending approval",
+      "message": "Mangochi Lakeside Cottage is awaiting approval.",
+      "type": "info",
+      "read": false,
+      "createdAt": "2026-03-10T11:00:00Z",
+      "link": "/dashboard/properties/prop-9"
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-1",
+      "actor": "Tadala Nkhoma",
+      "action": "submitted a rental application for",
+      "target": "Namiwawa Executive House",
+      "createdAt": "2026-03-10T09:30:00Z",
+      "type": "application"
+    },
+    {
+      "id": "act-2",
+      "actor": "Finance Officer",
+      "action": "recorded a rent payment for",
+      "target": "Namiwawa Heights Apartments (Mar 2026)",
+      "createdAt": "2026-03-03T10:15:00Z",
+      "type": "payment"
+    },
+    {
+      "id": "act-3",
+      "actor": "Property Manager",
+      "action": "updated maintenance status for",
+      "target": "Leaking roof in Room 3",
+      "createdAt": "2026-03-05T16:00:00Z",
+      "type": "maintenance"
+    },
+    {
+      "id": "act-4",
+      "actor": "System Admin",
+      "action": "added new property",
+      "target": "Namiwawa Studio Suites",
+      "createdAt": "2026-02-20T12:00:00Z",
+      "type": "property"
+    },
+    {
+      "id": "act-5",
+      "actor": "Grace Banda",
+      "action": "signed rental agreement for",
+      "target": "Area 43 Family Residence",
+      "createdAt": "2024-07-10T09:00:00Z",
+      "type": "agreement"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-1",
+      "name": "System Administrator",
+      "email": "admin@hrgms.mw",
+      "role": "super_admin",
+      "phone": "+265 999 000 001",
+      "status": "active",
+      "locationScope": "All Malawi"
+    },
+    {
+      "id": "usr-2",
+      "name": "Chisomo Mbewe",
+      "email": "chisomo.mbewe@hrgms.mw",
+      "role": "regional_manager",
+      "phone": "+265 999 000 002",
+      "status": "active",
+      "locationScope": "Central Region"
+    },
+    {
+      "id": "usr-3",
+      "name": "Patrick Jere",
+      "email": "patrick.jere@hrgms.mw",
+      "role": "regional_manager",
+      "phone": "+265 999 000 003",
+      "status": "active",
+      "locationScope": "Southern / Northern Regions"
+    },
+    {
+      "id": "usr-4",
+      "name": "Memory Chitsulo",
+      "email": "memory.chitsulo@hrgms.mw",
+      "role": "area_manager",
+      "phone": "+265 999 000 004",
+      "status": "active",
+      "locationScope": "Blantyre"
+    },
+    {
+      "id": "usr-5",
+      "name": "Andrew Kaponda",
+      "email": "andrew.kaponda@hrgms.mw",
+      "role": "property_manager",
+      "phone": "+265 999 000 005",
+      "status": "active",
+      "locationScope": "Namiwawa / Nyambadwe"
+    },
+    {
+      "id": "usr-6",
+      "name": "Grace Banda",
+      "email": "grace.banda@example.mw",
+      "role": "property_owner",
+      "phone": "+265 995 111 222",
+      "status": "active",
+      "locationScope": "Area 43"
+    },
+    {
+      "id": "usr-7",
+      "name": "James Phiri",
+      "email": "james.phiri@example.mw",
+      "role": "property_owner",
+      "phone": "+265 991 234 567",
+      "status": "active",
+      "locationScope": "Namiwawa"
+    },
+    {
+      "id": "usr-8",
+      "name": "Chimwemwe Phiri",
+      "email": "chimwemwe.phiri@example.mw",
+      "role": "tenant",
+      "phone": "+265 991 000 111",
+      "status": "active",
+      "locationScope": "Blantyre"
+    },
+    {
+      "id": "usr-9",
+      "name": "Tadala Nkhoma",
+      "email": "tadala.nkhoma@example.mw",
+      "role": "tenant",
+      "phone": "+265 884 555 666",
+      "status": "active",
+      "locationScope": "Blantyre"
+    },
+    {
+      "id": "usr-10",
+      "name": "Guest Visitor",
+      "email": "guest@hrgms.mw",
+      "role": "guest",
+      "phone": "",
+      "status": "active",
+      "locationScope": "Public"
+    }
+  ],
+  "dashboardStats": {
+    "totalProperties": 10,
+    "occupiedProperties": 4,
+    "availableProperties": 3,
+    "maintenanceProperties": 1,
+    "totalTenants": 6,
+    "totalOwners": 8,
+    "monthlyRevenueMwK": 4300000,
+    "outstandingRentMwK": 1300000,
+    "pendingApplications": 1,
+    "openMaintenance": 2,
+    "occupancyRate": 57,
+    "collectionRate": 77
+  },
+  "charts": {
+    "monthlyRevenue": [
+      {
+        "month": "Oct",
+        "collected": 3200000,
+        "outstanding": 800000
+      },
+      {
+        "month": "Nov",
+        "collected": 3600000,
+        "outstanding": 700000
+      },
+      {
+        "month": "Dec",
+        "collected": 3900000,
+        "outstanding": 600000
+      },
+      {
+        "month": "Jan",
+        "collected": 4100000,
+        "outstanding": 900000
+      },
+      {
+        "month": "Feb",
+        "collected": 4000000,
+        "outstanding": 1100000
+      },
+      {
+        "month": "Mar",
+        "collected": 4300000,
+        "outstanding": 1300000
+      }
+    ],
+    "occupancyByRegion": [
+      {
+        "name": "Southern",
+        "occupancy": 62
+      },
+      {
+        "name": "Central",
+        "occupancy": 75
+      },
+      {
+        "name": "Northern",
+        "occupancy": 50
+      }
+    ],
+    "propertyStatus": [
+      {
+        "name": "Occupied",
+        "value": 4
+      },
+      {
+        "name": "Available",
+        "value": 3
+      },
+      {
+        "name": "Maintenance",
+        "value": 1
+      },
+      {
+        "name": "Pending Approval",
+        "value": 1
+      },
+      {
+        "name": "Inactive",
+        "value": 1
+      }
+    ],
+    "applicationsOverTime": [
+      {
+        "month": "Oct",
+        "value": 2
+      },
+      {
+        "month": "Nov",
+        "value": 3
+      },
+      {
+        "month": "Dec",
+        "value": 1
+      },
+      {
+        "month": "Jan",
+        "value": 2
+      },
+      {
+        "month": "Feb",
+        "value": 1
+      },
+      {
+        "month": "Mar",
+        "value": 1
+      }
+    ]
+  }
+}

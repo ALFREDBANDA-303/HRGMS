@@ -10,7 +10,7 @@ export function StatCard({
 }: {
   label: string;
   value: string | number;
-  icon: Icon;
+  icon: LucideIcon;
   tone?: "navy" | "green" | "amber" | "red" | "slate";
   subtext?: string;
 }) {

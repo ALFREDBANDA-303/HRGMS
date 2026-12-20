@@ -1,11 +1,4 @@
-export type UserRole =
-  | "super_admin"
-  | "regional_manager"
-  | "area_manager"
-  | "property_manager"
-  | "property_owner"
-  | "tenant"
-  | "guest";
+export type UserRole = "system_owner" | "tenant" | "guest" | "property_owner";
 
 export type PropertyStatus = "available" | "occupied" | "maintenance" | "pending_approval" | "inactive";
 export type ApplicationStatus = "pending" | "under_review" | "approved" | "rejected" | "withdrawn";
@@ -15,6 +8,7 @@ export type MaintenanceStatus = "open" | "in_progress" | "resolved" | "closed";
 export type MaintenancePriority = "low" | "medium" | "high" | "urgent";
 export type OwnerType = "registered" | "unregistered";
 export type VerificationStatus = "verified" | "pending" | "unverified";
+export type TenantRegistrationStatus = "pending_review" | "approved" | "rejected" | "suspended";
 
 export interface Location {
   id: string;
@@ -61,6 +55,10 @@ export interface Owner {
   totalIncomeMwK: number;
   joinedAt: string;
   avatar?: string;
+  plan?: "free_trial" | "starter" | "professional" | "enterprise";
+  subscriptionStatus?: "trial" | "active" | "past_due" | "paused";
+  trialEndsAt?: string;
+  nextBillingDate?: string;
 }
 
 export interface Tenant {
@@ -72,11 +70,12 @@ export interface Tenant {
   occupation: string;
   employer: string;
   emergencyContact: string;
-  currentPropertyId?: string;
+  currentPropertyId?: string | null;
   applicationIds: string[];
   agreementIds: string[];
   paymentIds: string[];
   status: "active" | "prospective" | "former";
+  registrationStatus: TenantRegistrationStatus;
   joinedAt: string;
   avatar?: string;
 }
@@ -91,7 +90,7 @@ export interface RentalApplication {
   moveInDate: string;
   monthlyIncomeMwK: number;
   notes: string;
-  reviewedBy?: string;
+  reviewedBy?: string | null;
 }
 
 export interface RentalAgreement {

@@ -1,49 +1,83 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
-  Building2, LayoutDashboard, Building, MapPin, Users, UserSquare2, FileText, ScrollText,
+  Building2, LayoutDashboard, Building, MapPin, Users, FileText, ScrollText,
   CreditCard, Wrench, BarChart3, Shield, Bell, Menu, X, LogOut, ChevronDown, UserCircle2,
+  BadgeCheck, Home, Wallet, Mail, ClipboardList,
 } from "lucide-react";
-import { useState } from "react";
-import { cn, initials, titleCase } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { cn, initials } from "@/lib/utils";
 import { useData } from "@/context/DataContext";
 import type { UserRole } from "@/types";
 
 interface NavItem { href: string; label: string; icon: React.ComponentType<{ className?: string }>; roles?: UserRole[]; }
 
+const adminBase = "/manage/admin";
+const tenantBase = "/dashboard";
+
 const navItems: NavItem[] = [
-  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/dashboard/properties", label: "Properties", icon: Building, roles: ["super_admin","regional_manager","area_manager","property_manager","property_owner"] },
-  { href: "/dashboard/locations", label: "Locations", icon: MapPin, roles: ["super_admin","regional_manager","area_manager"] },
-  { href: "/dashboard/owners", label: "Owners", icon: UserSquare2, roles: ["super_admin","regional_manager","area_manager","property_manager"] },
-  { href: "/dashboard/tenants", label: "Tenants", icon: Users, roles: ["super_admin","regional_manager","area_manager","property_manager"] },
-  { href: "/dashboard/applications", label: "Applications", icon: FileText, roles: ["super_admin","regional_manager","area_manager","property_manager","property_owner","tenant"] },
-  { href: "/dashboard/agreements", label: "Agreements", icon: ScrollText, roles: ["super_admin","regional_manager","area_manager","property_manager","property_owner","tenant"] },
-  { href: "/dashboard/payments", label: "Payments", icon: CreditCard, roles: ["super_admin","regional_manager","area_manager","property_manager","property_owner","tenant"] },
-  { href: "/dashboard/maintenance", label: "Maintenance", icon: Wrench, roles: ["super_admin","regional_manager","area_manager","property_manager","property_owner","tenant"] },
-  { href: "/dashboard/reports", label: "Reports", icon: BarChart3, roles: ["super_admin","regional_manager","area_manager","property_manager"] },
-  { href: "/dashboard/users", label: "User Management", icon: Shield, roles: ["super_admin"] },
-  { href: "/dashboard/profile", label: "My Profile", icon: UserCircle2 },
+  { href: adminBase, label: "Overview", icon: LayoutDashboard, roles: ["system_owner"] },
+  { href: `${adminBase}/properties`, label: "Properties", icon: Building, roles: ["system_owner"] },
+  { href: `${adminBase}/locations`, label: "Locations", icon: MapPin, roles: ["system_owner"] },
+  { href: `${adminBase}/tenants`, label: "Tenants", icon: Users, roles: ["system_owner"] },
+  { href: `${adminBase}/applications`, label: "Applications", icon: FileText, roles: ["system_owner"] },
+  { href: `${adminBase}/agreements`, label: "Agreements", icon: ScrollText, roles: ["system_owner"] },
+  { href: `${adminBase}/payments`, label: "Payments", icon: CreditCard, roles: ["system_owner"] },
+  { href: `${adminBase}/maintenance`, label: "Maintenance", icon: Wrench, roles: ["system_owner"] },
+  { href: `${adminBase}/reports`, label: "Reports", icon: BarChart3, roles: ["system_owner"] },
+  { href: `${adminBase}/settings`, label: "System Settings", icon: Shield, roles: ["system_owner"] },
+  { href: `${adminBase}/profile`, label: "Account", icon: UserCircle2, roles: ["system_owner"] },
+  // Tenant
+  { href: tenantBase, label: "Overview", icon: LayoutDashboard, roles: ["tenant", "guest"] },
+  { href: `${tenantBase}/my-profile`, label: "My Profile", icon: UserCircle2, roles: ["tenant"] },
+  { href: `${tenantBase}/my-registration`, label: "My Registration Status", icon: BadgeCheck, roles: ["tenant"] },
+  { href: `${tenantBase}/my-property`, label: "My Property", icon: Home, roles: ["tenant"] },
+  { href: `${tenantBase}/my-applications`, label: "My Applications", icon: ClipboardList, roles: ["tenant"] },
+  { href: `${tenantBase}/my-agreement`, label: "My Rental Agreement", icon: ScrollText, roles: ["tenant"] },
+  { href: `${tenantBase}/my-payments`, label: "My Payments", icon: Wallet, roles: ["tenant"] },
+  { href: `${tenantBase}/my-statement`, label: "Financial Statement", icon: BarChart3, roles: ["tenant"] },
+  { href: `${tenantBase}/my-maintenance`, label: "My Maintenance Requests", icon: Wrench, roles: ["tenant"] },
+  { href: `${tenantBase}/my-notifications`, label: "My Notifications", icon: Bell, roles: ["tenant"] },
+  { href: `${tenantBase}/contact-owner`, label: "Contact Platform Administrator", icon: Mail, roles: ["tenant"] },
+  // Property Owner
+  { href: tenantBase, label: "Overview", icon: LayoutDashboard, roles: ["property_owner"] },
+  { href: `${tenantBase}/owner-properties`, label: "My Properties", icon: Building, roles: ["property_owner"] },
+  { href: `${tenantBase}/owner-payments`, label: "Payments & Receipts", icon: CreditCard, roles: ["property_owner"] },
+  { href: `${tenantBase}/owner-statement`, label: "Financial Statement", icon: BarChart3, roles: ["property_owner"] },
+  { href: `${tenantBase}/owner-billing`, label: "Subscription & Billing", icon: Wallet, roles: ["property_owner"] },
 ];
 
 const roleLabels: Record<UserRole, string> = {
-  super_admin: "Super Administrator",
-  regional_manager: "Regional Manager",
-  area_manager: "Area Manager",
-  property_manager: "Property Manager",
-  property_owner: "Property Owner",
+  system_owner: "Platform Administrator",
   tenant: "Tenant",
-  guest: "Guest User",
+  guest: "Guest",
+  property_owner: "Property Owner",
 };
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { data, currentUser, role, setCurrentUserById, resetDemoData } = useData();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [roleOpen, setRoleOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+
+  useEffect(() => {
+    if (pathname === "/manage/admin/login") return;
+    if (role === "system_owner" && pathname.startsWith("/dashboard")) {
+      const suffix = pathname === "/dashboard" ? "" : pathname.replace("/dashboard", "");
+      router.replace(`/manage/admin${suffix}`);
+    }
+    if (role !== "system_owner" && pathname.startsWith("/manage/admin")) {
+      router.replace("/manage/admin/login");
+    }
+  }, [role, pathname, router]);
+
+  if (pathname === "/manage/admin/login") {
+    return <>{children}</>;
+  }
 
   const visibleNav = navItems.filter((item) => !item.roles || item.roles.includes(role));
   const unread = data.notifications.filter((n) => !n.read).length;
@@ -71,9 +105,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     </nav>
   );
 
+  // Role switcher lists all demo users directly below.
+
   return (
     <div className="min-h-screen bg-[#f5f7fa]">
-      {/* Mobile sidebar */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/40" onClick={() => setSidebarOpen(false)} />
@@ -90,13 +125,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-68 lg:flex-col bg-navy-900 text-white" style={{ width: "17rem" }}>
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:flex-col bg-navy-900 text-white" style={{ width: "17rem" }}>
         <div className="h-16 px-5 flex items-center gap-3 border-b border-white/10">
           <div className="h-9 w-9 rounded-lg bg-white/10 flex items-center justify-center"><Building2 className="h-5 w-5" /></div>
           <div>
             <div className="text-sm font-bold tracking-wide">HRGMS</div>
-            <div className="text-[11px] text-gray-400 -mt-0.5">Management Portal</div>
+            <div className="text-[11px] text-gray-400 -mt-0.5">Rental Management Portal</div>
           </div>
         </div>
         <NavLinks />
@@ -112,7 +146,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Main */}
       <div className="lg:pl-[17rem]">
         <header className="sticky top-0 z-30 h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6 gap-4">
           <div className="flex items-center gap-3">
@@ -120,12 +153,11 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               <Menu className="h-5 w-5 text-gray-700" />
             </button>
             <div className="hidden sm:block">
-              <p className="text-sm font-medium text-gray-900">Management Dashboard</p>
+              <p className="text-sm font-medium text-gray-900">{role === "system_owner" ? "Platform Administrator" : role === "tenant" ? "Tenant Dashboard" : role === "property_owner" ? "Property Owner Dashboard" : "Guest View"}</p>
               <p className="text-xs text-gray-500">Malawi Property Rental Platform</p>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Role switcher */}
             <div className="relative">
               <button onClick={() => { setRoleOpen((v) => !v); setNotifOpen(false); }} className="flex items-center gap-2 px-3 py-2 text-sm border border-gray-200 rounded-lg hover:bg-gray-50 bg-white">
                 <Shield className="h-4 w-4 text-navy-700" />
@@ -133,17 +165,36 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 <ChevronDown className="h-4 w-4 text-gray-400" />
               </button>
               {roleOpen && (
-                <div className="absolute right-0 mt-2 w-72 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50">
+                <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50">
                   <div className="px-3 py-2 border-b border-gray-100">
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Switch demo role</p>
                     <p className="text-[11px] text-gray-400 mt-0.5">Frontend demo only — not real auth.</p>
                   </div>
-                  {data.users.map((u) => (
-                    <button key={u.id} onClick={() => { setCurrentUserById(u.id); setRoleOpen(false); }} className={cn("w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center justify-between gap-2", u.id === currentUser.id && "bg-navy-50")}>
-                      <div>
-                        <p className="text-sm text-gray-900">{u.name}</p>
-                        <p className="text-xs text-gray-500">{roleLabels[u.role]}</p>
-                      </div>
+                  <div className="px-3 py-1.5 text-[11px] font-semibold text-gray-400 uppercase">Platform Administrator</div>
+                  {data.users.filter((u) => u.role === "system_owner").map((u) => (
+                    <button key={u.id} onClick={() => { setCurrentUserById(u.id); setRoleOpen(false); router.push("/manage/admin"); }} className={cn("w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center justify-between gap-2", u.id === currentUser.id && "bg-navy-50")}>
+                      <div><p className="text-sm text-gray-900">{u.name}</p><p className="text-xs text-gray-500">Full system access</p></div>
+                      {u.id === currentUser.id && <span className="text-[10px] font-medium text-navy-700 bg-navy-100 px-1.5 py-0.5 rounded">Active</span>}
+                    </button>
+                  ))}
+                  <div className="px-3 py-1.5 text-[11px] font-semibold text-gray-400 uppercase border-t border-gray-100 mt-1">Tenant accounts</div>
+                  {data.users.filter((u) => u.role === "tenant").map((u) => (
+                    <button key={u.id} onClick={() => { setCurrentUserById(u.id); setRoleOpen(false); router.push("/dashboard"); }} className={cn("w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center justify-between gap-2", u.id === currentUser.id && "bg-navy-50")}>
+                      <div><p className="text-sm text-gray-900">{u.name}</p><p className="text-xs text-gray-500">Tenant dashboard</p></div>
+                      {u.id === currentUser.id && <span className="text-[10px] font-medium text-navy-700 bg-navy-100 px-1.5 py-0.5 rounded">Active</span>}
+                    </button>
+                  ))}
+                  <div className="px-3 py-1.5 text-[11px] font-semibold text-gray-400 uppercase border-t border-gray-100 mt-1">Property Owners</div>
+                  {data.users.filter((u) => u.role === "property_owner").map((u) => (
+                    <button key={u.id} onClick={() => { setCurrentUserById(u.id); setRoleOpen(false); router.push("/dashboard"); }} className={cn("w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center justify-between gap-2", u.id === currentUser.id && "bg-navy-50")}>
+                      <div><p className="text-sm text-gray-900">{u.name}</p><p className="text-xs text-gray-500">Property owner dashboard</p></div>
+                      {u.id === currentUser.id && <span className="text-[10px] font-medium text-navy-700 bg-navy-100 px-1.5 py-0.5 rounded">Active</span>}
+                    </button>
+                  ))}
+                  <div className="px-3 py-1.5 text-[11px] font-semibold text-gray-400 uppercase border-t border-gray-100 mt-1">Guest</div>
+                  {data.users.filter((u) => u.role === "guest").map((u) => (
+                    <button key={u.id} onClick={() => { setCurrentUserById(u.id); setRoleOpen(false); router.push("/"); }} className={cn("w-full text-left px-3 py-2 hover:bg-gray-50 flex items-center justify-between gap-2", u.id === currentUser.id && "bg-navy-50")}>
+                      <div><p className="text-sm text-gray-900">Guest view</p><p className="text-xs text-gray-500">Public browsing only</p></div>
                       {u.id === currentUser.id && <span className="text-[10px] font-medium text-navy-700 bg-navy-100 px-1.5 py-0.5 rounded">Active</span>}
                     </button>
                   ))}
@@ -154,7 +205,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
-            {/* Notifications */}
             <div className="relative">
               <button onClick={() => { setNotifOpen((v) => !v); setRoleOpen(false); }} className="relative p-2 rounded-lg border border-gray-200 hover:bg-gray-50 bg-white" aria-label="Notifications">
                 <Bell className="h-5 w-5 text-gray-600" />
@@ -184,7 +234,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               </div>
               <div className="hidden sm:block">
                 <p className="text-sm font-medium text-gray-900 leading-tight">{currentUser.name}</p>
-                <p className="text-[11px] text-gray-500 leading-tight">{titleCase(role)}</p>
+                <p className="text-[11px] text-gray-500 leading-tight">{roleLabels[role]}</p>
               </div>
             </div>
           </div>
@@ -195,3 +245,4 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
+

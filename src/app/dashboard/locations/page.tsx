@@ -5,12 +5,14 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { MapPin } from "lucide-react";
 
 export default function DashboardLocationsPage() {
-  const { data } = useData();
+  const { data, role } = useData();
   const grouped = data.locations.reduce<Record<string, typeof data.locations>>((acc, l) => {
     acc[l.region] = acc[l.region] || [];
     acc[l.region].push(l);
     return acc;
   }, {});
+
+  if (role !== "system_owner") return <div className="card p-6">Access denied. This page is for the System Owner only (demo restriction).</div>;
 
   return (
     <div className="space-y-6">

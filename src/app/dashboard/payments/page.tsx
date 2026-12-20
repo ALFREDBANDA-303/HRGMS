@@ -11,7 +11,7 @@ import { StatCard } from "@/components/ui/StatCard";
 import { Banknote, Clock, AlertTriangle, Wallet } from "lucide-react";
 
 export default function PaymentsPage() {
-  const { data, setData } = useData();
+  const { data, setData, role } = useData();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");
   const [method, setMethod] = useState("all");
@@ -19,6 +19,8 @@ export default function PaymentsPage() {
   const propNames = useMemo(() => Object.fromEntries(data.properties.map((p) => [p.id, p.name])), [data.properties]);
   const filtered = filterPayments(data.payments, q, status, method);
   const summary = summarizePayments(data.payments);
+
+  if (role !== "system_owner") return <div className="card p-6">Access denied. This page is for the System Owner only (demo restriction).</div>;
 
   const markPaid = (id: string) => {
     setData((prev) => ({
@@ -95,7 +97,7 @@ export default function PaymentsPage() {
         </div>
         {filtered.length === 0 && <div className="p-8 text-center text-sm text-gray-500">No payments found.</div>}
       </div>
-      <p className="text-xs text-gray-500">Note: Payment records are demo data. "Mark paid" updates local demo state only and does not process real transactions.</p>
+      <p className="text-xs text-gray-500">Note: Payment records are demo data. &quot;Mark paid&quot; updates local demo state only and does not process real transactions.</p>
     </div>
   );
 }

@@ -38,6 +38,7 @@ interface DataContextValue {
   data: AppData;
   setData: React.Dispatch<React.SetStateAction<AppData>>;
   currentUser: User;
+  currentTenant: Tenant | null;
   setCurrentUserById: (id: string) => void;
   role: UserRole;
   resetDemoData: () => void;
@@ -46,8 +47,8 @@ interface DataContextValue {
 
 const DataContext = createContext<DataContextValue | null>(null);
 
-const STORAGE_KEY = "hrgms-demo-data-v1";
-const USER_KEY = "hrgms-demo-user-v1";
+const STORAGE_KEY = "hrgms-demo-data-v2";
+const USER_KEY = "hrgms-demo-user-v2";
 
 function cloneSeed(): AppData {
   return JSON.parse(JSON.stringify(seed)) as AppData;
@@ -55,7 +56,7 @@ function cloneSeed(): AppData {
 
 export function DataProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<AppData>(cloneSeed());
-  const [currentUserId, setCurrentUserId] = useState<string>("usr-1");
+  const [currentUserId, setCurrentUserId] = useState<string>("usr-owner");
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -98,15 +99,21 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     return data.users.find((u) => u.id === currentUserId) ?? data.users[0];
   }, [data.users, currentUserId]);
 
+  const currentTenant = useMemo(() => {
+    if (currentUser.role !== "tenant") return null;
+    return data.tenants.find((t) => t.email.toLowerCase() === currentUser.email.toLowerCase()) ?? null;
+  }, [currentUser, data.tenants]);
+
   const value: DataContextValue = {
     data,
     setData,
     currentUser,
+    currentTenant,
     setCurrentUserById: setCurrentUserId,
     role: currentUser.role,
     resetDemoData: () => {
       setData(cloneSeed());
-      setCurrentUserId("usr-1");
+      setCurrentUserId("usr-owner");
       try {
         window.localStorage.removeItem(STORAGE_KEY);
         window.localStorage.removeItem(USER_KEY);

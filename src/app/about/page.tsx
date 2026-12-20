@@ -1,6 +1,6 @@
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
-import { Building2, Target, Eye, CheckCircle2 } from "lucide-react";
+import { Target, Eye, CheckCircle2 } from "lucide-react";
 
 export default function AboutPage() {
   return (
@@ -32,7 +32,7 @@ export default function AboutPage() {
               To become the trusted digital infrastructure for property rentals across Malawi and the wider region, enabling transparent access to housing and professional property operations at every scale.
             </p>
             <p className="mt-3 text-gray-700 leading-relaxed">
-              Starting with Malawi's key cities and districts, HRGMS is built to grow with communities and the property market.
+              Starting with Malawi&apos;s key cities and districts, HRGMS is built to grow with communities and the property market.
             </p>
           </div>
         </div>

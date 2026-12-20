@@ -9,7 +9,7 @@ import { formatMWK, formatDate } from "@/lib/utils";
 import { filterOwners } from "@/services/ownerService";
 
 export default function OwnersPage() {
-  const { data, setData } = useData();
+  const { data, setData, role } = useData();
   const [q, setQ] = useState("");
   const [type, setType] = useState("all");
   const [verification, setVerification] = useState("all");
@@ -17,6 +17,8 @@ export default function OwnersPage() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", type: "registered" as "registered" | "unregistered", address: "", nationalId: "" });
 
   const filtered = filterOwners(data.owners, q, type, verification);
+
+  if (role !== "system_owner") return <div className="card p-6">Access denied. This page is for the System Owner only (demo restriction).</div>;
 
   const addOwner = (e: React.FormEvent) => {
     e.preventDefault();

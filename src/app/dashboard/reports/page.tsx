@@ -9,7 +9,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 const COLORS = ["#1e3a5f", "#3a6690", "#5a86b0", "#d97706", "#16a34a", "#dc2626"];
 
 export default function ReportsPage() {
-  const { data } = useData();
+  const { data, role } = useData();
   const [region, setRegion] = useState("all");
 
   const filteredProps = useMemo(() => {
@@ -38,6 +38,8 @@ export default function ReportsPage() {
     outstanding: data.payments.filter((p) => p.status === "pending" || p.status === "overdue").reduce((s, p) => s + p.amountMwK, 0),
   };
   const appsByStatus = ["pending", "under_review", "approved", "rejected"].map((s) => ({ name: s.replace(/_/g, " "), value: data.applications.filter((a) => a.status === s).length }));
+
+  if (role !== "system_owner") return <div className="card p-6">Access denied. This page is for the System Owner only (demo restriction).</div>;
 
   return (
     <div className="space-y-6">

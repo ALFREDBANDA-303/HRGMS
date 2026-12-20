@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Mail, MapPin, Phone, Globe, MessageCircle } from "lucide-react";
 
 export function PublicFooter() {
   return (
-    <footer className="bg-navy-900 text-gray-300 mt-16">
+    <footer className="bg-navy-900 text-gray-300">
       <div className="container-page py-12 grid gap-8 md:grid-cols-4">
         <div className="md:col-span-1">
           <div className="flex items-center gap-2 mb-4">
@@ -16,39 +16,49 @@ export function PublicFooter() {
             </div>
           </div>
           <p className="text-sm text-gray-400 leading-relaxed">
-            A professional platform for managing rental properties across Malawi, connecting owners, tenants, and property managers.
+            A professional platform for managing rental properties across Malawi, connecting property owners and tenants.
+          </p>
+          <p className="text-xs text-gray-400 mt-4 leading-relaxed">
+            A product of <span className="text-gray-200 font-medium">Kweza Digital Solutions Ltd</span> (Malawi).
           </p>
         </div>
         <div>
           <h4 className="text-sm font-semibold text-white mb-3">Platform</h4>
           <ul className="space-y-2 text-sm">
             <li><Link href="/properties" className="hover:text-white">Browse Properties</Link></li>
-            <li><Link href="/locations" className="hover:text-white">Locations</Link></li>
-            <li><Link href="/register" className="hover:text-white">Create Account</Link></li>
+            <li><Link href="/pricing" className="hover:text-white">Pricing</Link></li>
+            <li><Link href="/register" className="hover:text-white">Tenant Registration</Link></li>
             <li><Link href="/login" className="hover:text-white">Sign In</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="text-sm font-semibold text-white mb-3">Company</h4>
+          <h4 className="text-sm font-semibold text-white mb-3">Company & Legal</h4>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/about" className="hover:text-white">About Us</Link></li>
+            <li><Link href="/about" className="hover:text-white">About</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
-            <li><Link href="/dashboard" className="hover:text-white">Management Portal</Link></li>
+            <li><Link href="/terms" className="hover:text-white">Terms & Conditions</Link></li>
+            <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
+            <li><Link href="/billing-policy" className="hover:text-white">Billing & Refund Policy</Link></li>
           </ul>
         </div>
         <div>
-          <h4 className="text-sm font-semibold text-white mb-3">Contact</h4>
+          <h4 className="text-sm font-semibold text-white mb-3">Contact (Kweza Digital Solutions)</h4>
           <ul className="space-y-2 text-sm">
-            <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 text-gray-400" /><span>Off Chilembwe Road, Blantyre, Malawi</span></li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 mt-0.5 text-gray-400" /><span>+265 1 820 000</span></li>
-            <li className="flex gap-2"><Mail className="h-4 w-4 mt-0.5 text-gray-400" /><span>info@hrgms.mw</span></li>
+            <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 text-gray-400" /><span>Lilongwe, Malawi</span></li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 mt-0.5 text-gray-400" /><span>+265 000 000 000</span></li>
+            <li className="flex gap-2"><MessageCircle className="h-4 w-4 mt-0.5 text-gray-400" /><a className="hover:text-white" href="https://wa.me/265000000000" target="_blank" rel="noreferrer">WhatsApp: +265 000 000 000</a></li>
+            <li className="flex gap-2"><Mail className="h-4 w-4 mt-0.5 text-gray-400" /><a className="hover:text-white" href="mailto:info@kwezadigitalsolutions.com">info@kwezadigitalsolutions.com</a></li>
+            <li className="flex gap-2"><Globe className="h-4 w-4 mt-0.5 text-gray-400" /><a className="hover:text-white" href="https://kwezadigitalsolutions.com" target="_blank" rel="noreferrer">kwezadigitalsolutions.com</a></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
-          <p>© {new Date().getFullYear()} HRGMS. All rights reserved. Demo platform for Malawi property rentals.</p>
-          <p>Frontend demo — no real transactions.</p>
+        <div className="container-page py-4 flex flex-col gap-2 text-xs text-gray-400">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <p>© {new Date().getFullYear()} HRGMS. A property of Kweza Digital Solutions Ltd, Malawi. All rights reserved.</p>
+            <p>Demo platform — no real transactions.</p>
+          </div>
+          <p className="text-gray-500">Rental payments are made directly between tenants and property owners. Kweza Digital Solutions Ltd does not collect, hold, or receive rental payments.</p>
         </div>
       </div>
     </footer>

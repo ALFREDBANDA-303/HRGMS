@@ -17,7 +17,7 @@ const emptyForm = {
 };
 
 export default function DashboardPropertiesPage() {
-  const { data, setData } = useData();
+  const { data, setData, role } = useData();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");
   const [region, setRegion] = useState("all");
@@ -36,6 +36,8 @@ export default function DashboardPropertiesPage() {
     if (region !== "all" && loc?.region !== region) return false;
     return true;
   });
+
+  if (role !== "system_owner") return <div className="card p-6">Access denied. This page is for the System Owner only (demo restriction).</div>;
 
   const openNew = () => { setEditingId(null); setForm(emptyForm); setShowForm(true); };
   const openEdit = (p: Property) => {

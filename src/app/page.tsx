@@ -2,15 +2,23 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Building2, MapPin, ShieldCheck, Users, Search, Home, Banknote, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Building2, MapPin, ShieldCheck, Users, Search, Home, Banknote, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { useData } from "@/context/DataContext";
 import { formatMWK } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/Badge";
 import { formatLocation } from "@/services/locationService";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+
+const heroImages = [
+  { src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80", alt: "Modern executive home in Malawi" },
+  { src: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=80", alt: "Family house with garden" },
+  { src: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80", alt: "Apartment building exterior" },
+  { src: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1600&q=80", alt: "Residential property in Lilongwe" },
+  { src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80", alt: "Modern rental home interior and exterior view" },
+];
 
 export default function HomePage() {
   const { data } = useData();
@@ -18,6 +26,14 @@ export default function HomePage() {
   const [q, setQ] = useState("");
   const [region, setRegion] = useState("all");
   const [type, setType] = useState("all");
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setSlide((s) => (s + 1) % heroImages.length);
+    }, 5000); // 5 seconds per slide
+    return () => window.clearInterval(id);
+  }, []);
 
   const featured = data.properties.filter((p) => p.featured).slice(0, 3);
   const regions = Array.from(new Set(data.locations.map((l) => l.region)));
@@ -37,38 +53,65 @@ export default function HomePage() {
       <PublicHeader />
 
       {/* Hero */}
-      <section className="relative bg-navy-900 text-white overflow-hidden">
+      <section className="relative bg-navy-950 text-white overflow-hidden">
         <div className="absolute inset-0">
-          <Image src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80" alt="Modern property in Malawi" fill className="object-cover opacity-25" priority />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/90 to-navy-900/60" />
+          {heroImages.map((img, i) => (
+            <div
+              key={img.src}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${i === slide ? "opacity-100" : "opacity-0"}`}
+              aria-hidden={i !== slide}
+            >
+              <Image src={img.src} alt={img.alt} fill className="object-cover" priority={i === 0} />
+            </div>
+          ))}
+          {/* Dark overlay for text readability */}
+          <div className="absolute inset-0 bg-black/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/25" />
         </div>
+
         <div className="relative container-page py-16 md:py-24">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/90 ring-1 ring-white/20 mb-5">
-              <MapPin className="h-3.5 w-3.5" /> Trusted property rentals across Malawi
-            </p>
-            <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">
-              Find and manage rental properties with confidence.
-            </h1>
-            <p className="mt-5 text-base md:text-lg text-gray-200 max-w-xl leading-relaxed">
-              HRGMS connects property owners, tenants, and managers on one professional platform — from Blantyre to Lilongwe, Zomba, Mzuzu, and beyond.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/properties" className="btn-primary bg-white text-navy-900 hover:bg-gray-100">
-                Browse Properties <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/register" className="btn border border-white/30 text-white hover:bg-white/10">
-                List Your Property
-              </Link>
+            <div className="inline-block rounded-2xl bg-black/35 backdrop-blur-[2px] px-6 py-7 md:px-8 md:py-8 border border-white/10">
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/20 mb-5">
+                <MapPin className="h-3.5 w-3.5" /> Trusted property rentals across Malawi
+              </p>
+              <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">
+                Find and manage rental properties with confidence.
+              </h1>
+              <p className="mt-5 text-base md:text-lg text-gray-100 max-w-xl leading-relaxed">
+                HRGMS connects property owners, tenants, and managers on one professional platform — from Blantyre to Lilongwe, Zomba, Mzuzu, and beyond.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/properties" className="btn-primary bg-white text-navy-900 hover:bg-gray-100">
+                  Browse Properties <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/register" className="btn border border-white/30 text-white hover:bg-white/10">
+                  Register as Tenant
+                </Link>
+              </div>
+              <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
+                <div><p className="text-2xl font-semibold text-white">{data.properties.length}+</p><p className="text-xs text-gray-200 mt-1">Listed properties</p></div>
+                <div><p className="text-2xl font-semibold text-white">{regions.length}</p><p className="text-xs text-gray-200 mt-1">Regions covered</p></div>
+                <div><p className="text-2xl font-semibold text-white">{data.owners.length}+</p><p className="text-xs text-gray-200 mt-1">Property owners</p></div>
+              </div>
             </div>
-            <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
-              <div><p className="text-2xl font-semibold text-white">{data.properties.length}+</p><p className="text-xs text-gray-300 mt-1">Listed properties</p></div>
-              <div><p className="text-2xl font-semibold text-white">{regions.length}</p><p className="text-xs text-gray-300 mt-1">Regions covered</p></div>
-              <div><p className="text-2xl font-semibold text-white">{data.owners.length}+</p><p className="text-xs text-gray-300 mt-1">Property owners</p></div>
+
+            <div className="mt-6 flex items-center gap-4">
+              <button type="button" aria-label="Previous image" onClick={() => setSlide((s) => (s - 1 + heroImages.length) % heroImages.length)} className="h-9 w-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/20 flex items-center justify-center text-white">
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <div className="flex items-center gap-2">
+                {heroImages.map((_, i) => (
+                  <button key={i} type="button" aria-label={`Show slide ${i + 1}`} onClick={() => setSlide(i)} className={`h-2.5 rounded-full transition-all ${i === slide ? "w-7 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"}`} />
+                ))}
+              </div>
+              <button type="button" aria-label="Next image" onClick={() => setSlide((s) => (s + 1) % heroImages.length)} className="h-9 w-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/20 flex items-center justify-center text-white">
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <span className="text-xs text-gray-200">Auto-rotating every 5 seconds</span>
             </div>
           </div>
 
-          {/* Search card */}
           <form onSubmit={onSearch} className="mt-10 bg-white rounded-xl shadow-lg p-4 md:p-5 grid gap-3 md:grid-cols-4 items-end">
             <div className="md:col-span-1">
               <label className="label">Search</label>
@@ -109,7 +152,7 @@ export default function HomePage() {
           {[
             { icon: Building2, title: "Centralized property management", desc: "Manage listings, availability, and property details across multiple locations from one dashboard." },
             { icon: ShieldCheck, title: "Transparent rental process", desc: "Track applications, agreements, and payments with clear statuses and documented records." },
-            { icon: Users, title: "Built for every stakeholder", desc: "Dedicated experiences for administrators, property owners, tenants, and property managers." },
+            { icon: Users, title: "Built for every stakeholder", desc: "Dedicated experiences for the System Owner and tenants, with clear workflows and records." },
           ].map((f) => (
             <div key={f.title} className="card p-6">
               <div className="h-11 w-11 rounded-lg bg-navy-50 text-navy-700 flex items-center justify-center mb-4">
@@ -173,7 +216,7 @@ export default function HomePage() {
               {[
                 { icon: Search, title: "Search by location and preference", desc: "Filter properties by region, district, town, type, and budget." },
                 { icon: Home, title: "Apply and review with confidence", desc: "Submit rental applications and track their status in one place." },
-                { icon: Banknote, title: "Manage rentals and payments", desc: "Owners and managers track agreements, collections, and maintenance transparently." },
+                { icon: Banknote, title: "Manage rentals and payments", desc: "The System Owner and tenants track agreements, collections, and maintenance transparently." },
               ].map((s, i) => (
                 <div key={s.title} className="flex gap-4">
                   <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-navy-700 text-white text-sm font-semibold">{i + 1}</div>
@@ -193,12 +236,11 @@ export default function HomePage() {
                 <li key={item} className="flex gap-2 text-sm text-gray-700"><CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />{item}</li>
               ))}
             </ul>
-            <Link href="/register" className="btn-primary mt-6">Register as an owner <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/contact" className="btn-primary mt-6">List your property <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <section className="bg-navy-800 text-white">
         <div className="container-page py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>

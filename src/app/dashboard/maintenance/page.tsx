@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import { Search, Plus, X } from "lucide-react";
@@ -10,7 +10,7 @@ import { filterMaintenance } from "@/services/maintenanceService";
 import type { MaintenancePriority, MaintenanceStatus } from "@/types";
 
 export default function MaintenancePage() {
-  const { data, setData } = useData();
+  const { data, setData, role } = useData();
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");
   const [priority, setPriority] = useState("all");
@@ -20,11 +20,18 @@ export default function MaintenancePage() {
   const tenantNames = useMemo(() => Object.fromEntries(data.tenants.map((t) => [t.id, t.name])), [data.tenants]);
   const filtered = filterMaintenance(data.maintenanceRequests, q, status, priority);
 
+  if (role !== "system_owner") return <div className="card p-6">Access denied. This page is for the System Owner only (demo restriction).</div>;
+
   const update = (id: string, patch: Partial<{ status: MaintenanceStatus; priority: MaintenancePriority; assignedTo: string }>) => {
-    setData((prev) => ({
-      ...prev,
-      maintenanceRequests: prev.maintenanceRequests.map((m) => m.id === id ? { ...m, ...patch, updatedAt: new Date().toISOString().slice(0, 10) } : m),
-    }));
+    setData((prev) => {
+      const req = prev.maintenanceRequests.find((m) => m.id === id);
+      const tenant = prev.tenants.find((t) => t.id === req?.tenantId);
+      return {
+        ...prev,
+        maintenanceRequests: prev.maintenanceRequests.map((m) => m.id === id ? { ...m, ...patch, updatedAt: new Date().toISOString().slice(0, 10) } : m),
+        notifications: patch.status ? [{ id: `ntf-${Date.now()}`, title: "Maintenance request updated", message: `${req?.title || "Request"} for ${tenant?.name || "tenant"} is now ${String(patch.status).replace(/_/g, " ")}.`, type: "info", read: false, createdAt: new Date().toISOString(), link: "/dashboard/maintenance" }, ...prev.notifications] : prev.notifications,
+      };
+    });
   };
 
   const add = (e: React.FormEvent) => {
@@ -40,7 +47,7 @@ export default function MaintenancePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Operations" title="Maintenance Requests" description="Track maintenance issues, priorities, assignments, and resolution status." action={<button className="btn-primary" onClick={() => setShowForm(true)}><Plus className="h-4 w-4" />Log request</button>} />
+      <PageHeader eyebrow="Platform Administrator" title="Maintenance Requests" description="Track maintenance issues, priorities, assignments, and resolution status. Updates are visible to tenants." action={<button className="btn-primary" onClick={() => setShowForm(true)}><Plus className="h-4 w-4" />Log request</button>} />
 
       <div className="card p-4 grid gap-3 md:grid-cols-4">
         <div className="md:col-span-2 relative">
@@ -119,3 +126,4 @@ export default function MaintenancePage() {
     </div>
   );
 }
+

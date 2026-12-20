@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
@@ -21,7 +21,7 @@ export default function ContactPage() {
         <div className="container-page">
           <p className="text-sm text-gray-300 mb-2">Get in touch</p>
           <h1 className="text-3xl font-semibold text-white">Contact Us</h1>
-          <p className="mt-2 text-gray-300 max-w-2xl">Have a question about listings, owner registration, or property management? We're here to help.</p>
+          <p className="mt-2 text-gray-300 max-w-2xl">Have a question about listings, owner registration, or property management? We&apos;re here to help.</p>
         </div>
       </div>
 
@@ -30,9 +30,9 @@ export default function ContactPage() {
           <div className="card p-6">
             <h2 className="font-semibold text-gray-900 mb-4">Contact information</h2>
             <div className="space-y-4 text-sm">
-              <div className="flex gap-3"><MapPin className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Office</p><p className="text-gray-600">Off Chilembwe Road, Blantyre, Malawi</p></div></div>
-              <div className="flex gap-3"><Phone className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Phone</p><p className="text-gray-600">+265 1 820 000</p><p className="text-gray-600">+265 999 000 100</p></div></div>
-              <div className="flex gap-3"><Mail className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Email</p><p className="text-gray-600">info@hrgms.mw</p><p className="text-gray-600">support@hrgms.mw</p></div></div>
+              <div className="flex gap-3"><MapPin className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Office</p><p className="text-gray-600">Lilongwe, Malawi</p></div></div>
+              <div className="flex gap-3"><Phone className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Phone</p><p className="text-gray-600">+265 000 000 000</p><p className="text-gray-600">WhatsApp: +265 000 000 000</p></div></div>
+              <div className="flex gap-3"><Mail className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Email</p><p className="text-gray-600">info@kwezadigitalsolutions.com</p><p className="text-gray-600">support@kwezadigitalsolutions.com</p></div></div>
               <div className="flex gap-3"><Clock className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Business hours</p><p className="text-gray-600">Monday – Friday: 8:00 AM – 5:00 PM</p><p className="text-gray-600">Saturday: 9:00 AM – 12:00 PM</p></div></div>
             </div>
           </div>
@@ -45,7 +45,7 @@ export default function ContactPage() {
         <div className="lg:col-span-2">
           <div className="card p-6 md:p-8">
             <h2 className="text-xl font-semibold text-gray-900">Send us a message</h2>
-            <p className="text-sm text-gray-600 mt-1 mb-6">Fill in the form below and we'll get back to you. (Demo form — no real message is sent.)</p>
+            <p className="text-sm text-gray-600 mt-1 mb-6">Fill in the form below and we&apos;ll get back to you. (Demo form — no real message is sent.)</p>
 
             {submitted ? (
               <div className="rounded-lg bg-green-50 border border-green-200 p-6 text-center">
@@ -100,3 +100,4 @@ export default function ContactPage() {
     </div>
   );
 }
+

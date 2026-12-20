@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Building2, Mail, MapPin, Phone, Globe, MessageCircle } from "lucide-react";
+import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 
 export function PublicFooter() {
   return (
@@ -45,8 +46,8 @@ export function PublicFooter() {
           <h4 className="text-sm font-semibold text-white mb-3">Contact (Kweza Digital Solutions)</h4>
           <ul className="space-y-2 text-sm">
             <li className="flex gap-2"><MapPin className="h-4 w-4 mt-0.5 text-gray-400" /><span>Lilongwe, Malawi</span></li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 mt-0.5 text-gray-400" /><span>+265 000 000 000</span></li>
-            <li className="flex gap-2"><MessageCircle className="h-4 w-4 mt-0.5 text-gray-400" /><a className="hover:text-white" href="https://wa.me/265000000000" target="_blank" rel="noreferrer">WhatsApp: +265 000 000 000</a></li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 mt-0.5 text-gray-400" /><span>+265 883 640 508</span></li>
+            <li className="flex gap-2"><MessageCircle className="h-4 w-4 mt-0.5 text-gray-400" /><a className="hover:text-white" href="https://wa.me/265883640508?text=Hello%20Kweza%20Digital%20Solutions%2C%20I%20need%20assistance%20with%20HRGMS." target="_blank" rel="noreferrer">WhatsApp: 0883 640 508</a></li>
             <li className="flex gap-2"><Mail className="h-4 w-4 mt-0.5 text-gray-400" /><a className="hover:text-white" href="mailto:info@kwezadigitalsolutions.com">info@kwezadigitalsolutions.com</a></li>
             <li className="flex gap-2"><Globe className="h-4 w-4 mt-0.5 text-gray-400" /><a className="hover:text-white" href="https://kwezadigitalsolutions.com" target="_blank" rel="noreferrer">kwezadigitalsolutions.com</a></li>
           </ul>
@@ -61,6 +62,7 @@ export function PublicFooter() {
           <p className="text-gray-500">Rental payments are made directly between tenants and property owners. Kweza Digital Solutions Ltd does not collect, hold, or receive rental payments.</p>
         </div>
       </div>
+      <WhatsAppFloat />
     </footer>
   );
 }

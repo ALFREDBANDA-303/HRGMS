@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { MapPin, ChevronRight, Building2 } from "lucide-react";
@@ -25,14 +25,14 @@ export default function LocationsPage() {
     <div className="min-h-screen bg-[#f5f7fa]">
       <PublicHeader />
       <div className="bg-navy-900 text-white py-10">
-        <div className="container-page">
+        <div className="container-page animate-fade-up">
           <p className="text-sm text-gray-300 mb-2">Explore by location</p>
           <h1 className="text-3xl font-semibold text-white">Locations Across Malawi</h1>
           <p className="mt-2 text-gray-300 max-w-2xl">Browse properties by region, district, town, and area. HRGMS supports the full Malawi location hierarchy.</p>
         </div>
       </div>
 
-      <div className="container-page py-10 space-y-8">
+      <div className="container-page animate-fade-up py-10 space-y-8">
         <div className="card p-5">
           <p className="text-sm text-gray-700"><span className="font-medium text-gray-900">Hierarchy:</span> Country → Region → District → Town → Area → Property</p>
         </div>
@@ -111,3 +111,4 @@ export default function LocationsPage() {
     </div>
   );
 }
+

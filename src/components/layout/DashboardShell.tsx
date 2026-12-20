@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Building2, LayoutDashboard, Building, MapPin, Users, FileText, ScrollText,
+  Building2, LayoutDashboard, Building, Users, ScrollText,
   CreditCard, Wrench, BarChart3, Shield, Bell, Menu, X, LogOut, ChevronDown, UserCircle2,
   BadgeCheck, Home, Wallet, Mail, ClipboardList,
 } from "lucide-react";
@@ -19,16 +19,11 @@ const tenantBase = "/dashboard";
 
 const navItems: NavItem[] = [
   { href: adminBase, label: "Overview", icon: LayoutDashboard, roles: ["system_owner"] },
+  { href: `${adminBase}/owners`, label: "Property Owners", icon: Users, roles: ["system_owner"] },
+  { href: `${adminBase}/tenants`, label: "Tenant Users", icon: UserCircle2, roles: ["system_owner"] },
   { href: `${adminBase}/properties`, label: "Properties", icon: Building, roles: ["system_owner"] },
-  { href: `${adminBase}/locations`, label: "Locations", icon: MapPin, roles: ["system_owner"] },
-  { href: `${adminBase}/tenants`, label: "Tenants", icon: Users, roles: ["system_owner"] },
-  { href: `${adminBase}/applications`, label: "Applications", icon: FileText, roles: ["system_owner"] },
-  { href: `${adminBase}/agreements`, label: "Agreements", icon: ScrollText, roles: ["system_owner"] },
-  { href: `${adminBase}/payments`, label: "Payments", icon: CreditCard, roles: ["system_owner"] },
-  { href: `${adminBase}/maintenance`, label: "Maintenance", icon: Wrench, roles: ["system_owner"] },
-  { href: `${adminBase}/reports`, label: "Reports", icon: BarChart3, roles: ["system_owner"] },
-  { href: `${adminBase}/settings`, label: "System Settings", icon: Shield, roles: ["system_owner"] },
-  { href: `${adminBase}/profile`, label: "Account", icon: UserCircle2, roles: ["system_owner"] },
+  { href: `${adminBase}/billing`, label: "Billing & Subscriptions", icon: CreditCard, roles: ["system_owner"] },
+  { href: `${adminBase}/settings`, label: "Platform Settings", icon: Shield, roles: ["system_owner"] },
   // Tenant
   { href: tenantBase, label: "Overview", icon: LayoutDashboard, roles: ["tenant", "guest"] },
   { href: `${tenantBase}/my-profile`, label: "My Profile", icon: UserCircle2, roles: ["tenant"] },
@@ -240,7 +235,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="p-4 sm:p-6 lg:p-8 animate-fade-up">{children}</main>
       </div>
     </div>
   );

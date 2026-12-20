@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -12,6 +12,7 @@ import { formatMWK } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/Badge";
 import { formatLocation } from "@/services/locationService";
 import { filterProperties, sortProperties } from "@/services/propertyService";
+import { Reveal } from "@/components/ui/Reveal";
 
 function PropertiesContent() {
   const { data } = useData();
@@ -53,7 +54,7 @@ function PropertiesContent() {
         </div>
       </div>
 
-      <div className="container-page py-8">
+      <div className="container-page py-8 animate-fade-up">
         <div className="card p-4 md:p-5 mb-6">
           <div className="flex items-center gap-2 mb-4 text-sm font-medium text-gray-700"><SlidersHorizontal className="h-4 w-4" />Search & filters</div>
           <div className="grid gap-3 md:grid-cols-5">
@@ -120,31 +121,33 @@ function PropertiesContent() {
             <p className="text-sm text-gray-600 mt-1">Try adjusting your filters or search terms.</p>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((p) => {
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((p, i) => {
               const loc = locationsById[p.locationId];
               return (
-                <Link key={p.id} href={`/properties/${p.id}`} className="card overflow-hidden group hover:shadow-md transition-shadow">
-                  <div className="relative h-52 bg-gray-100">
-                    <Image src={p.images[0]} alt={p.name} fill className="object-cover group-hover:scale-[1.02] transition-transform duration-300" />
-                    <div className="absolute top-3 left-3"><StatusBadge status={p.status} className="bg-white/95" /></div>
-                    <div className="absolute top-3 right-3"><span className="badge bg-navy-800 text-white">{p.type}</span></div>
-                  </div>
-                  <div className="p-5">
-                    <p className="text-xs text-gray-500 flex items-center gap-1 mb-1"><MapPin className="h-3.5 w-3.5" />{formatLocation(loc)}</p>
-                    <h3 className="font-semibold text-gray-900 group-hover:text-navy-700 transition-colors">{p.name}</h3>
-                    <p className="mt-2 text-sm text-gray-600 line-clamp-2">{p.description}</p>
-                    <div className="mt-4 flex items-center gap-4 text-xs text-gray-500">
-                      {p.bedrooms > 0 && <span className="inline-flex items-center gap-1"><BedDouble className="h-3.5 w-3.5" />{p.bedrooms} bed</span>}
-                      <span className="inline-flex items-center gap-1"><Bath className="h-3.5 w-3.5" />{p.bathrooms} bath</span>
-                      <span className="inline-flex items-center gap-1"><Maximize className="h-3.5 w-3.5" />{p.areaSqm} sqm</span>
+                <Reveal key={p.id} delay={(i % 6) * 80}>
+                  <Link href={`/properties/${p.id}`} className="card overflow-hidden group hover:shadow-md transition-shadow block h-full">
+                    <div className="relative h-52 bg-gray-100">
+                      <Image src={p.images[0]} alt={p.name} fill className="object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+                      <div className="absolute top-3 left-3"><StatusBadge status={p.status} className="bg-white/95" /></div>
+                      <div className="absolute top-3 right-3"><span className="badge bg-navy-800 text-white">{p.type}</span></div>
                     </div>
-                    <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                      <p className="text-lg font-semibold text-navy-800">{formatMWK(p.priceMwK)}<span className="text-xs font-normal text-gray-500">/month</span></p>
-                      <span className="text-sm font-medium text-navy-700">View details →</span>
+                    <div className="p-5">
+                      <p className="text-xs text-gray-500 flex items-center gap-1 mb-1"><MapPin className="h-3.5 w-3.5" />{formatLocation(loc)}</p>
+                      <h3 className="font-semibold text-gray-900 group-hover:text-navy-700 transition-colors">{p.name}</h3>
+                      <p className="mt-2 text-sm text-gray-600 line-clamp-2">{p.description}</p>
+                      <div className="mt-4 flex items-center gap-4 text-xs text-gray-500">
+                        {p.bedrooms > 0 && <span className="inline-flex items-center gap-1"><BedDouble className="h-3.5 w-3.5" />{p.bedrooms} bed</span>}
+                        <span className="inline-flex items-center gap-1"><Bath className="h-3.5 w-3.5" />{p.bathrooms} bath</span>
+                        <span className="inline-flex items-center gap-1"><Maximize className="h-3.5 w-3.5" />{p.areaSqm} sqm</span>
+                      </div>
+                      <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                        <p className="text-lg font-semibold text-navy-800">{formatMWK(p.priceMwK)}<span className="text-xs font-normal text-gray-500">/month</span></p>
+                        <span className="text-sm font-medium text-navy-700">View details →</span>
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -162,3 +165,4 @@ export default function PropertiesPage() {
     </Suspense>
   );
 }
+

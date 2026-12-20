@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
@@ -15,14 +15,14 @@ export default function PricingPage() {
     <div className="min-h-screen bg-[#f5f7fa]">
       <PublicHeader />
       <div className="bg-navy-900 text-white py-12">
-        <div className="container-page text-center">
+        <div className="container-page text-center animate-fade-up">
           <p className="text-sm text-gray-300 mb-2">Pricing</p>
           <h1 className="text-3xl md:text-4xl font-semibold text-white">Simple pricing for property owners</h1>
           <p className="mt-3 text-gray-300 max-w-2xl mx-auto">Start with a 14-day free trial. Upgrade when you&apos;re ready. Subscription fees are for platform access only.</p>
         </div>
       </div>
       <div className="container-page py-12">
-        <div className="grid gap-6 lg:grid-cols-4">
+        <div className="grid gap-6 lg:grid-cols-4 animate-fade-up anim-delay-100">
           {plans.map((p) => (
             <div key={p.name} className={`card p-6 flex flex-col ${p.featured ? "border-navy-700 ring-1 ring-navy-700" : ""}`}>
               {p.featured && <span className="inline-flex self-start mb-3 badge bg-navy-700 text-white">Recommended</span>}
@@ -45,3 +45,4 @@ export default function PricingPage() {
     </div>
   );
 }
+

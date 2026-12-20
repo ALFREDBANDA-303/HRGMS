@@ -10,6 +10,7 @@ const nav = [
   { href: "/", label: "Home" },
   { href: "/properties", label: "Properties" },
   { href: "/locations", label: "Locations" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

@@ -165,14 +165,58 @@ Updated the platform to a revised role structure (frontend demo):
 - Kept auto-rotation every 5 seconds.
 - Added dark overlay (black opacity/gradient) and a subtle dark text panel behind hero text for proper readability.
 
-## 15. Validation / Checks Performed During Work
+## 15. Platform Admin Portal Refactor (`/manage/admin`)
 
-- Repeated TypeScript checks during major updates (`npx tsc --noEmit`) ✅
+- Replaced `/manage/admin` content with a true **Platform Administrator oversight portal** (removed old operational admin management pages from `/manage/admin`).
+- Updated admin navigation to: Overview, Property Owners, Tenant Users, Properties, Billing & Subscriptions, Platform Settings.
+- Added/replaced admin pages:
+  - `src/app/manage/admin/page.tsx` — platform overview (owners, tenant users, properties, subscription attention/trials) + owner subscription controls.
+  - `src/app/manage/admin/owners/page.tsx` — registered property owner accounts with plan/status/trial/next billing and pause/activate action.
+  - `src/app/manage/admin/tenants/page.tsx` — tenant users oversight (read-only list/counts).
+  - `src/app/manage/admin/properties/page.tsx` — platform-wide properties oversight.
+  - `src/app/manage/admin/billing/page.tsx` — billing/subscription oversight (14-day trial, plan summary, pause until payment made).
+  - `src/app/manage/admin/settings/page.tsx` — platform settings (demo) and demo-data reset.
+- Removed old `/manage/admin` operational subpages: `agreements`, `applications`, `locations`, `maintenance`, `payments`, `profile`, `reports`.
+- Kept restricted admin sign-in at `/manage/admin/login`.
+
+## 16. Public Navigation / Landing / Listings Adjustments
+
+- Added **Pricing** to the public header navigation.
+- Fixed landing hero image visibility (lightened overlays so background images show clearly while keeping text readable).
+- Removed dark card/panel behind hero text (kept gradient overlay for readability).
+- Removed hero search form/card and removed hero slider controls/dots/auto-rotate text label (background rotation remains).
+- Animated hero stats (count-up) for listed properties, regions covered, and property owners.
+- Updated property listings grid to show 3 cards per row on large screens.
+
+## 17. WhatsApp Integration (Kweza Connect / Customer Care)
+
+- Added floating WhatsApp button component (`src/components/ui/WhatsAppFloat.tsx`) and included it on public pages via `PublicFooter`.
+- Initially integrated with `https://kwezaconnect.pages.dev` as requested, then replaced the WhatsApp chat link with Kweza Digital Solutions customer care number:
+  - **0883 640 508** / **+265 883 640 508**
+  - `https://wa.me/265883640508`
+- Updated contact/footer/billing policy WhatsApp placeholders for consistency.
+
+## 18. Site-wide Animation Pass
+
+- Added global animation utilities/keyframes in `src/app/globals.css` (fade-up/fade-in/scale-in/float, reveal styles, card hover transition, reduced-motion support).
+- Added reusable scroll-reveal component: `src/components/ui/Reveal.tsx` (IntersectionObserver).
+- Applied animations across the site:
+  - Landing page hero entrance + scroll-reveal sections/cards/CTA.
+  - Dashboard content entrance animation.
+  - Public pages load animations (properties, locations, pricing, about, contact, terms, privacy, billing policy, login, register).
+  - Property listings cards reveal on scroll.
+  - WhatsApp floating button soft float animation.
+
+## 19. Validation / Checks Performed During Work
+
+- Repeated TypeScript checks during major updates (`npx tsc --noEmit`) where applicable.
 - Production builds run after major changes (`npm run build`) ✅
-- Fixed lint/type issues encountered during builds (unused imports/vars, unescaped entities, typing issues).
+- Fixed build/lint/type issues encountered during refactors (unused imports, invalid activity type, property status/field mismatches, missing import).
+- Note: stale `.next/types` files can cause `tsc --noEmit` errors after route deletions; cleaning `.next` and/or using `npm run build` confirms the actual build state.
 
 ## Notes
 
 - Frontend-only demo implementation (no real backend, no real authentication, no real payment processing).
-- Some contact/WhatsApp details were added as placeholders where exact verified details were unavailable in-session; website/email references were included.
+- Demo role flows include Platform Administrator (`/manage/admin`), Tenant, and Property Owner (demo) dashboards.
+- Platform subscription billing is represented as demo UI/flows; rental payments are between tenant and property owner and are not collected by Kweza Digital Solutions Ltd.
 - The project contains both `/dashboard` (tenant/property-owner demo area) and `/manage/admin` (Platform Administrator area) with demo role-based routing/guards.

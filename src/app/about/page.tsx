@@ -1,4 +1,4 @@
-import { PublicHeader } from "@/components/layout/PublicHeader";
+﻿import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { Target, Eye, CheckCircle2 } from "lucide-react";
 
@@ -7,7 +7,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-[#f5f7fa]">
       <PublicHeader />
       <div className="bg-navy-900 text-white py-10">
-        <div className="container-page">
+        <div className="container-page animate-fade-up">
           <p className="text-sm text-gray-300 mb-2">About HRGMS</p>
           <h1 className="text-3xl font-semibold text-white">Professional rental management for Malawi</h1>
           <p className="mt-2 text-gray-300 max-w-2xl">HRGMS is a multi-location property rental management platform designed to bring structure, transparency, and efficiency to the rental market.</p>
@@ -77,3 +77,4 @@ export default function AboutPage() {
     </div>
   );
 }
+

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Building2, MapPin, ShieldCheck, Users, Search, Home, Banknote, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Building2, MapPin, ShieldCheck, Users, Search, Home, Banknote, CheckCircle2 } from "lucide-react";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 import { useData } from "@/context/DataContext";
@@ -10,7 +10,7 @@ import { formatMWK } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/Badge";
 import { formatLocation } from "@/services/locationService";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Reveal } from "@/components/ui/Reveal";
 
 const heroImages = [
   { src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80", alt: "Modern executive home in Malawi" },
@@ -20,12 +20,27 @@ const heroImages = [
   { src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80", alt: "Modern rental home interior and exterior view" },
 ];
 
+function CountUp({ end, suffix = "", duration = 1200 }: { end: number; suffix?: string; duration?: number }) {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * end));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [end, duration]);
+
+  return <>{value}{suffix}</>;
+}
+
 export default function HomePage() {
   const { data } = useData();
-  const router = useRouter();
-  const [q, setQ] = useState("");
-  const [region, setRegion] = useState("all");
-  const [type, setType] = useState("all");
   const [slide, setSlide] = useState(0);
 
   useEffect(() => {
@@ -37,16 +52,6 @@ export default function HomePage() {
 
   const featured = data.properties.filter((p) => p.featured).slice(0, 3);
   const regions = Array.from(new Set(data.locations.map((l) => l.region)));
-  const types = Array.from(new Set(data.properties.map((p) => p.type)));
-
-  const onSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    if (q) params.set("q", q);
-    if (region !== "all") params.set("region", region);
-    if (type !== "all") params.set("type", type);
-    router.push(`/properties?${params.toString()}`);
-  };
 
   return (
     <div className="min-h-screen bg-[#f5f7fa]">
@@ -64,103 +69,63 @@ export default function HomePage() {
               <Image src={img.src} alt={img.alt} fill className="object-cover" priority={i === 0} />
             </div>
           ))}
-          {/* Dark overlay for text readability */}
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/25" />
+          {/* Overlay for text readability (kept lighter so images remain visible) */}
+          <div className="absolute inset-0 bg-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
         </div>
 
         <div className="relative container-page py-16 md:py-24">
           <div className="max-w-2xl">
-            <div className="inline-block rounded-2xl bg-black/35 backdrop-blur-[2px] px-6 py-7 md:px-8 md:py-8 border border-white/10">
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/20 mb-5">
-                <MapPin className="h-3.5 w-3.5" /> Trusted property rentals across Malawi
-              </p>
-              <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight">
-                Find and manage rental properties with confidence.
-              </h1>
-              <p className="mt-5 text-base md:text-lg text-gray-100 max-w-xl leading-relaxed">
-                HRGMS connects property owners, tenants, and managers on one professional platform — from Blantyre to Lilongwe, Zomba, Mzuzu, and beyond.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/properties" className="btn-primary bg-white text-navy-900 hover:bg-gray-100">
-                  Browse Properties <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="/register" className="btn border border-white/30 text-white hover:bg-white/10">
-                  Register as Tenant
-                </Link>
-              </div>
-              <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
-                <div><p className="text-2xl font-semibold text-white">{data.properties.length}+</p><p className="text-xs text-gray-200 mt-1">Listed properties</p></div>
-                <div><p className="text-2xl font-semibold text-white">{regions.length}</p><p className="text-xs text-gray-200 mt-1">Regions covered</p></div>
-                <div><p className="text-2xl font-semibold text-white">{data.owners.length}+</p><p className="text-xs text-gray-200 mt-1">Property owners</p></div>
-              </div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/20 mb-5 animate-fade-up">
+              <MapPin className="h-3.5 w-3.5" /> Trusted property rentals across Malawi
+            </p>
+            <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-white leading-tight animate-fade-up anim-delay-100">
+              Find and manage rental properties with confidence.
+            </h1>
+            <p className="mt-5 text-base md:text-lg text-gray-100 max-w-xl leading-relaxed animate-fade-up anim-delay-200">
+              HRGMS connects property owners, tenants, and managers on one professional platform — from Blantyre to Lilongwe, Zomba, Mzuzu, and beyond.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3 animate-fade-up anim-delay-300">
+              <Link href="/properties" className="btn-primary bg-white text-navy-900 hover:bg-gray-100">
+                Browse Properties <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/register" className="btn border border-white/30 text-white hover:bg-white/10">
+                Register as Tenant
+              </Link>
             </div>
-
-            <div className="mt-6 flex items-center gap-4">
-              <button type="button" aria-label="Previous image" onClick={() => setSlide((s) => (s - 1 + heroImages.length) % heroImages.length)} className="h-9 w-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/20 flex items-center justify-center text-white">
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <div className="flex items-center gap-2">
-                {heroImages.map((_, i) => (
-                  <button key={i} type="button" aria-label={`Show slide ${i + 1}`} onClick={() => setSlide(i)} className={`h-2.5 rounded-full transition-all ${i === slide ? "w-7 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"}`} />
-                ))}
-              </div>
-              <button type="button" aria-label="Next image" onClick={() => setSlide((s) => (s + 1) % heroImages.length)} className="h-9 w-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/20 flex items-center justify-center text-white">
-                <ChevronRight className="h-4 w-4" />
-              </button>
-              <span className="text-xs text-gray-200">Auto-rotating every 5 seconds</span>
+            <div className="mt-10 grid grid-cols-3 gap-6 max-w-md animate-fade-up anim-delay-400">
+              <div><p className="text-2xl font-semibold text-white"><CountUp end={data.properties.length} suffix="+" /></p><p className="text-xs text-gray-200 mt-1">Listed properties</p></div>
+              <div><p className="text-2xl font-semibold text-white"><CountUp end={regions.length} /></p><p className="text-xs text-gray-200 mt-1">Regions covered</p></div>
+              <div><p className="text-2xl font-semibold text-white"><CountUp end={data.owners.length} suffix="+" /></p><p className="text-xs text-gray-200 mt-1">Property owners</p></div>
             </div>
           </div>
-
-          <form onSubmit={onSearch} className="mt-10 bg-white rounded-xl shadow-lg p-4 md:p-5 grid gap-3 md:grid-cols-4 items-end">
-            <div className="md:col-span-1">
-              <label className="label">Search</label>
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <input className="input pl-9" placeholder="Property, area, or keyword" value={q} onChange={(e) => setQ(e.target.value)} />
-              </div>
-            </div>
-            <div>
-              <label className="label">Region</label>
-              <select className="input" value={region} onChange={(e) => setRegion(e.target.value)}>
-                <option value="all">All regions</option>
-                {regions.map((r) => <option key={r} value={r}>{r} Region</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="label">Property type</label>
-              <select className="input" value={type} onChange={(e) => setType(e.target.value)}>
-                <option value="all">All types</option>
-                {types.map((t) => <option key={t} value={t}>{t}</option>)}
-              </select>
-            </div>
-            <button type="submit" className="btn-primary w-full h-[42px]">
-              <Search className="h-4 w-4" /> Search properties
-            </button>
-          </form>
         </div>
       </section>
 
       {/* Value props */}
       <section className="container-page py-14">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-sm font-semibold text-navy-700 uppercase tracking-wider mb-2">Why HRGMS</p>
-          <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">Built for the Malawi rental market</h2>
-          <p className="mt-3 text-gray-600">A single platform for property discovery, tenant management, and rental operations across every region.</p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-sm font-semibold text-navy-700 uppercase tracking-wider mb-2">Why HRGMS</p>
+            <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">Built for the Malawi rental market</h2>
+            <p className="mt-3 text-gray-600">A single platform for property discovery, tenant management, and rental operations across every region.</p>
+          </div>
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-3">
           {[
             { icon: Building2, title: "Centralized property management", desc: "Manage listings, availability, and property details across multiple locations from one dashboard." },
             { icon: ShieldCheck, title: "Transparent rental process", desc: "Track applications, agreements, and payments with clear statuses and documented records." },
             { icon: Users, title: "Built for every stakeholder", desc: "Dedicated experiences for the System Owner and tenants, with clear workflows and records." },
-          ].map((f) => (
-            <div key={f.title} className="card p-6">
-              <div className="h-11 w-11 rounded-lg bg-navy-50 text-navy-700 flex items-center justify-center mb-4">
-                <f.icon className="h-5 w-5" />
+          ].map((f, i) => (
+            <Reveal key={f.title} delay={i * 100}>
+              <div className="card p-6 h-full">
+                <div className="h-11 w-11 rounded-lg bg-navy-50 text-navy-700 flex items-center justify-center mb-4">
+                  <f.icon className="h-5 w-5" />
+                </div>
+                <h3 className="text-base font-semibold text-gray-900">{f.title}</h3>
+                <p className="mt-2 text-sm text-gray-600 leading-relaxed">{f.desc}</p>
               </div>
-              <h3 className="text-base font-semibold text-gray-900">{f.title}</h3>
-              <p className="mt-2 text-sm text-gray-600 leading-relaxed">{f.desc}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -168,19 +133,22 @@ export default function HomePage() {
       {/* Featured properties */}
       <section className="bg-white border-y border-gray-200 py-14">
         <div className="container-page">
-          <div className="flex items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-sm font-semibold text-navy-700 uppercase tracking-wider mb-2">Featured listings</p>
-              <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">Properties you can trust</h2>
-              <p className="mt-2 text-gray-600">Hand-picked listings from verified owners across Malawi.</p>
+          <Reveal>
+            <div className="flex items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="text-sm font-semibold text-navy-700 uppercase tracking-wider mb-2">Featured listings</p>
+                <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">Properties you can trust</h2>
+                <p className="mt-2 text-gray-600">Hand-picked listings from verified owners across Malawi.</p>
+              </div>
+              <Link href="/properties" className="hidden sm:inline-flex btn-secondary">View all <ArrowRight className="h-4 w-4" /></Link>
             </div>
-            <Link href="/properties" className="hidden sm:inline-flex btn-secondary">View all <ArrowRight className="h-4 w-4" /></Link>
-          </div>
+          </Reveal>
           <div className="grid gap-6 md:grid-cols-3">
-            {featured.map((p) => {
+            {featured.map((p, i) => {
               const loc = data.locations.find((l) => l.id === p.locationId);
               return (
-                <Link key={p.id} href={`/properties/${p.id}`} className="card overflow-hidden group hover:shadow-md transition-shadow">
+                <Reveal key={p.id} delay={i * 100}>
+                <Link href={`/properties/${p.id}`} className="card overflow-hidden group hover:shadow-md transition-shadow block h-full">
                   <div className="relative h-52 bg-gray-100">
                     <Image src={p.images[0]} alt={p.name} fill className="object-cover group-hover:scale-[1.02] transition-transform duration-300" />
                     <div className="absolute top-3 left-3"><StatusBadge status={p.status} className="bg-white/95" /></div>
@@ -196,6 +164,7 @@ export default function HomePage() {
                     </div>
                   </div>
                 </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -208,6 +177,7 @@ export default function HomePage() {
       {/* How it works */}
       <section className="container-page py-14">
         <div className="grid gap-10 lg:grid-cols-2 items-center">
+          <Reveal>
           <div>
             <p className="text-sm font-semibold text-navy-700 uppercase tracking-wider mb-2">How it works</p>
             <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">A clear path from search to move-in</h2>
@@ -228,6 +198,8 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+          </Reveal>
+          <Reveal delay={150}>
           <div className="card p-6 md:p-8 bg-navy-50 border-navy-100">
             <h3 className="text-lg font-semibold text-navy-900">For property owners</h3>
             <p className="mt-2 text-sm text-gray-700">List your property, reach verified tenants, and track your rental income across locations.</p>
@@ -238,10 +210,12 @@ export default function HomePage() {
             </ul>
             <Link href="/contact" className="btn-primary mt-6">List your property <ArrowRight className="h-4 w-4" /></Link>
           </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-navy-800 text-white">
+        <Reveal>
         <div className="container-page py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl font-semibold text-white">Ready to manage your rentals the professional way?</h2>
@@ -252,6 +226,7 @@ export default function HomePage() {
             <Link href="/contact" className="btn border border-white/30 text-white hover:bg-white/10">Talk to us</Link>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <PublicFooter />

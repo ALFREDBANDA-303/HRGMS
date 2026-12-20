@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -69,7 +69,7 @@ export default function LoginPage() {
       </div>
 
       <div className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-5xl grid gap-8 lg:grid-cols-2 items-stretch">
+        <div className="w-full max-w-5xl grid gap-8 lg:grid-cols-2 items-stretch animate-fade-up">
           <div className="hidden lg:block card overflow-hidden relative min-h-[560px]">
             {images.map((src, i) => (
               <div key={src} className={`absolute inset-0 transition-opacity duration-1000 ${i === slide ? "opacity-100" : "opacity-0"}`}>
@@ -147,3 +147,4 @@ export default function LoginPage() {
     </div>
   );
 }
+

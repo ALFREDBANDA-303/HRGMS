@@ -18,7 +18,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-[#f5f7fa]">
       <PublicHeader />
       <div className="bg-navy-900 text-white py-10">
-        <div className="container-page">
+        <div className="container-page animate-fade-up">
           <p className="text-sm text-gray-300 mb-2">Get in touch</p>
           <h1 className="text-3xl font-semibold text-white">Contact Us</h1>
           <p className="mt-2 text-gray-300 max-w-2xl">Have a question about listings, owner registration, or property management? We&apos;re here to help.</p>
@@ -31,7 +31,7 @@ export default function ContactPage() {
             <h2 className="font-semibold text-gray-900 mb-4">Contact information</h2>
             <div className="space-y-4 text-sm">
               <div className="flex gap-3"><MapPin className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Office</p><p className="text-gray-600">Lilongwe, Malawi</p></div></div>
-              <div className="flex gap-3"><Phone className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Phone</p><p className="text-gray-600">+265 000 000 000</p><p className="text-gray-600">WhatsApp: +265 000 000 000</p></div></div>
+              <div className="flex gap-3"><Phone className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Phone / WhatsApp</p><p className="text-gray-600">+265 883 640 508 (0883 640 508)</p><p className="text-gray-600"><a className="text-navy-700 hover:underline" href="https://wa.me/265883640508?text=Hello%20Kweza%20Digital%20Solutions%2C%20I%20need%20assistance%20with%20HRGMS." target="_blank" rel="noreferrer">Chat on WhatsApp</a></p></div></div>
               <div className="flex gap-3"><Mail className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Email</p><p className="text-gray-600">info@kwezadigitalsolutions.com</p><p className="text-gray-600">support@kwezadigitalsolutions.com</p></div></div>
               <div className="flex gap-3"><Clock className="h-5 w-5 text-navy-700 flex-shrink-0" /><div><p className="font-medium text-gray-900">Business hours</p><p className="text-gray-600">Monday – Friday: 8:00 AM – 5:00 PM</p><p className="text-gray-600">Saturday: 9:00 AM – 12:00 PM</p></div></div>
             </div>
@@ -100,4 +100,5 @@ export default function ContactPage() {
     </div>
   );
 }
+
 

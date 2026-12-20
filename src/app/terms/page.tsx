@@ -1,11 +1,11 @@
-import { PublicHeader } from "@/components/layout/PublicHeader";
+﻿import { PublicHeader } from "@/components/layout/PublicHeader";
 import { PublicFooter } from "@/components/layout/PublicFooter";
 
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-[#f5f7fa]">
       <PublicHeader />
-      <div className="container-page py-12 max-w-4xl">
+      <div className="container-page py-12 max-w-4xl animate-fade-up">
         <div className="card p-8">
           <h1 className="text-2xl font-semibold text-gray-900">Terms and Conditions</h1>
           <p className="text-sm text-gray-500 mt-1">Last updated: 2026</p>
@@ -26,3 +26,4 @@ export default function TermsPage() {
     </div>
   );
 }
+

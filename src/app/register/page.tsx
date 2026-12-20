@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -96,7 +96,7 @@ function RegisterContent() {
         </Link>
       </div>
       <div className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-3xl">
+        <div className="w-full max-w-3xl animate-fade-up">
           <div className="card p-6 md:p-8">
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div>
@@ -236,3 +236,4 @@ export default function RegisterPage() {
     </Suspense>
   );
 }
+
